@@ -186,3 +186,9 @@ main.promises-page { padding-top: calc(clamp(32px, 8vw, 112px) + 14px); }
   .compact-entry .grouped-entry > .entry-group:nth-of-type(3) { margin-top: 24px; }
   .grouped-entry > .entry-group:not(:first-of-type) .entry-grid { grid-template-columns: 1fr; }
 }
+
+.check-options { grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); }
+.check-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 28px; }
+.check-ctas a { display: inline-block; background: #292929; color: white; padding: 12px 18px; border-radius: 6px; text-decoration: none; }
+.check-ctas a:hover { background: #444; }
+@media (max-width: 480px) { .check-options { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); } }

@@ -241,11 +241,13 @@ export const steps = [
   {
     id: 'einstieg', type: 'selfcheck', title: 'Selbstcheck',
     questions: [
-      'Wie oft hast du dich nervös gefühlt?',
-      'Wie häufig warst du so niedergeschlagen, dass dich kaum etwas aufmuntern konnte?',
-      'Wie häufig hast du dich ruhig und gelassen gefühlt?',
-      'Wie häufig warst du traurig oder bedrückt?',
-      'Wie häufig hast du dich glücklich gefühlt?'
+      { text: 'Denk an die letzten vier Wochen. Wie oft hast du dich nervös gefühlt?' },
+      { text: 'Wie häufig war deine Stimmung in dieser Zeit gedrückt?' },
+      { text: 'Wie häufig hast du in dieser Zeit innere Ruhe und Ausgeglichenheit erlebt?' },
+      { text: 'Wie häufig hast du dich in dieser Zeit mutlos und deprimiert gefühlt?' },
+      { text: 'Wie häufig hast du in dieser Zeit Glück empfunden?' },
+      { text: 'Dein Alter?', options: ['Unter 18', '18–24', '25–34', '35–44', '45–54', '55–64', '65–74', 'Über 74', 'Keine Angabe'] },
+      { text: 'Deine Geschlechtszugehörigkeit?', options: ['Weiblich', 'Männlich', 'Divers', 'Keine Angabe'] }
     ],
     options: ['Immer', 'Meistens', 'Manchmal', 'Selten', 'Nie']
   },

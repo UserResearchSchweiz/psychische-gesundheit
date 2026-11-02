@@ -1,4 +1,5 @@
 import { steps } from './steps.js';
+import { getCheckResult } from './check-result.js';
 
 // Flüchtiger Zustand: keine Cookies, kein Local Storage, keine Übermittlung.
 const answers = new Map();
@@ -158,14 +159,14 @@ function render() {
     function drawCheck(focus = false) {
       panel.replaceChildren();
       if (checkPage === step.questions.length) {
-        const title = element('h2', 'Danke, dass du dir Zeit genommen hast.', { tabindex: '-1' });
-        panel.append(title, element('p', 'Nimm deine Antworten als Anlass, darauf zu achten, was dir gerade guttun könnte.'));
+        const result = getCheckResult(checkAnswers);
+        const title = element('h2', result.title, { tabindex: '-1' });
+        panel.append(element('p', 'Deine nächsten Schritte · Prototyp', { class: 'check-progress' }), title, element('p', result.text));
         const list = element('ul');
-        ['Plane im Alltag Zeit für Erholung und Dinge ein, die dir guttun.',
-          'Sprich mit einer vertrauten Person darüber, wie es dir geht.',
-          'Wenn du dir Unterstützung wünschst, kannst du dich über Beratungsangebote informieren.']
-          .forEach(text => list.append(element('li', text)));
-        panel.append(list, element('p', 'Prototyp: Diese Hinweise sind allgemein und werden nicht aus deinen Antworten berechnet. Der Check stellt keine Diagnose.', { class: 'check-note' }));
+        result.bullets.forEach(text => list.append(element('li', text)));
+        const ctas = element('div', undefined, { class: 'check-ctas' });
+        result.ctas.forEach(cta => ctas.append(element('a', cta.label, { href: cta.href, target: '_blank', rel: 'noopener noreferrer' })));
+        panel.append(list, ctas, element('p', 'Research-Demo: Diese Handlungsoptionen folgen einer vereinfachten Regel anhand deiner fünf Stimmungsantworten. Sie sind keine Originalauswertung und keine Diagnose. Alter und Geschlecht werden nicht ausgewertet. Deine Angaben bleiben nur bis zum Neuladen im Browser. Die Links öffnen die Originalwebsite ohne deine Antworten.', { class: 'check-note' }));
         const actions = element('div', undefined, { class: 'check-actions' });
         actions.append(button('Zurück zu meinen Antworten', () => { checkPage--; drawCheck(true); }), button('Erneut ausfüllen', () => {
           checkAnswers.length = 0; checkPage = 0; drawCheck(true);
@@ -174,16 +175,19 @@ function render() {
         if (focus) title.focus();
         return;
       }
-      const progress = element('p', `Frage ${checkPage + 1} von ${step.questions.length}`, { class: 'check-progress' });
+      const progress = element('p', `Schritt ${checkPage + 1} von ${step.questions.length}`, { class: 'check-progress' });
       const meter = element('progress', undefined, { max: String(step.questions.length), value: String(checkPage + 1), 'aria-label': 'Fortschritt im Selbstcheck' });
-      const prompt = element('h2', `Denk an die letzten vier Wochen. ${step.questions[checkPage]}`, { tabindex: '-1' });
+      const question = step.questions[checkPage];
+      const options = question.options || step.options;
+      const prompt = element('h2', question.text, { tabindex: '-1' });
       panel.append(progress, meter, prompt);
       const form = element('form');
       const fieldset = element('fieldset', undefined, { class: 'check-options' });
-      fieldset.append(element('legend', 'Wie häufig trifft das zu?'));
-      const next = element('button', checkPage === step.questions.length - 1 ? 'Abschliessen' : 'Nächste Frage', { type: 'submit' });
+      fieldset.style.setProperty('--option-count', String(options.length));
+      fieldset.append(element('legend', question.text));
+      const next = element('button', checkPage === step.questions.length - 1 ? 'Zu deinen nächsten Schritten' : 'Weiter', { type: 'submit' });
       next.disabled = checkAnswers[checkPage] === undefined;
-      step.options.forEach((option, position) => {
+      options.forEach((option, position) => {
         const label = element('label');
         const input = element('input', undefined, { type: 'radio', name: 'check-answer', value: String(position), required: '' });
         input.checked = checkAnswers[checkPage] === position;

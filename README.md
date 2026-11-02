@@ -40,3 +40,7 @@ Den Inhalt von `dist/` bei einem beliebigen statischen Hosting hochladen. Relati
 ## Nächste Ausbauschritte
 
 Die sechs Testaufgaben und Texte konkretisieren, danach das Web-Konzept und die Gestaltung ergänzen. Weitere Interaktionstypen können im Renderer in `src/app.js` hinzugefügt werden.
+
+## Selbstcheck
+
+Sieben Schritte: fünf an den Originalablauf angelehnte Stimmungsfragen, Alter und Geschlecht (jeweils auch ohne Angabe). Die Fragen sind redaktionell umformuliert. Die Originalauswertung erfolgt serverseitig und konnte nicht verifiziert werden. Deshalb ist `src/check-result.js` ausdrücklich eine Research-Demo mit drei Handlungsoptionen, keine Nachbildung der klinischen oder originalen Bewertung. Häufige Belastungen und seltene positive Gefühle bestimmen die Demo-Verzweigung; demografische Angaben ändern sie nicht. Vor produktivem Einsatz sind Originalregeln und Ergebnistexte mit dem Betreiber abzustimmen. Keine Speicherung oder Übermittlung der Antworten.
