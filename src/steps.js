@@ -18,7 +18,7 @@ export const steps = [
     id: 'nutzungsversprechen', type: 'entry', title: 'Einstieg',
     variants: [
     {
-        "title": "Psychische Gesundheit stärken:",
+        "title": "In welcher Rolle bist du hier?",
         "subtitle": "",
         "cards": [
             {
@@ -95,7 +95,7 @@ export const steps = [
         "compact": true
     },
     {
-        "title": "Psychische Gesundheit stärken:",
+        "title": "Welches Interesse trifft auf dich zu?",
         "subtitle": "",
         "cards": [
             {
@@ -170,7 +170,7 @@ export const steps = [
         ]
     },
     {
-        "title": "Psychische Gesundheit stärken:",
+        "title": "Welche Situation trifft auf dich zu?",
         "subtitle": "",
         "cards": [
             {
