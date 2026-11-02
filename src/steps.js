@@ -175,7 +175,7 @@ export const steps = [
         "cards": [
             {
                 "id": "gesund",
-                "title": "Psychisch gesund bleiben",
+                "title": "Ich möchte psychisch gesund bleiben",
                 "detail": "Was interessiert dich zu diesem Thema?",
                 "items": [
                     "Stärkende Gewohnheiten entdecken",
@@ -185,7 +185,7 @@ export const steps = [
             },
             {
                 "id": "verstehen",
-                "title": "Gefühle und Belastungen verstehen",
+                "title": "Ich möchte meine Gefühle und Belastungen besser verstehen",
                 "detail": "Was interessiert dich zu diesem Thema?",
                 "items": [
                     "Gefühle wahrnehmen",
@@ -195,7 +195,7 @@ export const steps = [
             },
             {
                 "id": "gespraeche",
-                "title": "Gespräche führen und Beziehungen stärken",
+                "title": "Ich möchte über Gefühle sprechen und Beziehungen stärken",
                 "detail": "Was interessiert dich zu diesem Thema?",
                 "items": [
                     "Über Gefühle sprechen",
@@ -205,7 +205,7 @@ export const steps = [
             },
             {
                 "id": "hilfe",
-                "title": "Hilfe und Unterstützung finden",
+                "title": "Ich suche Hilfe und Unterstützung",
                 "detail": "Was interessiert dich zu diesem Thema?",
                 "items": [
                     "Beratung vor Ort",
@@ -215,7 +215,7 @@ export const steps = [
             },
             {
                 "id": "begleiten",
-                "title": "Andere begleiten und unterstützen",
+                "title": "Ich möchte andere begleiten und unterstützen",
                 "detail": "Was interessiert dich zu diesem Thema?",
                 "items": [
                     "Als Angehörige unterstützen",
@@ -225,7 +225,7 @@ export const steps = [
             },
             {
                 "id": "institutionen",
-                "title": "Psychische Gesundheit institutionell fördern",
+                "title": "Ich möchte psychische Gesundheit in meiner Organisation oder Gemeinde fördern",
                 "detail": "Was interessiert dich zu diesem Thema?",
                 "items": [
                     "In Schulen und Betrieben",
