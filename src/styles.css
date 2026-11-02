@@ -174,3 +174,7 @@ main.start-page { display: flex; align-items: center; justify-content: center; p
   .wire-menu { gap: 8px; }
   .wire-menu span { width: 28px; }
 }
+
+main.promises-page { padding-top: calc(clamp(32px, 8vw, 112px) + 14px); }
+.promises-page .promise-hero { padding-top: clamp(48px, 7vw, 84px); }
+.promises-page .promise-comparison .promise-hero { padding-top: 36px; }

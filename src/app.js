@@ -45,7 +45,7 @@ function render() {
     return li;
   }));
   content.replaceChildren();
-  content.classList.remove('compact-entry', 'uniform-entry', 'start-page');
+  content.classList.remove('compact-entry', 'uniform-entry', 'start-page', 'promises-page');
   const browserBar = element('div', undefined, { class: 'browser-bar', 'aria-hidden': 'true' });
   for (let dot = 0; dot < 3; dot++) browserBar.append(element('span'));
   content.append(browserBar);
@@ -64,6 +64,7 @@ function render() {
   if (step.body) content.append(element('p', step.body));
 
   if (step.type === 'promises') {
+    content.classList.add('promises-page');
     const controls = element('div', undefined, { class: 'promise-controls', role: 'group', 'aria-label': 'Nutzungsversprechen auswählen' });
     const preview = element('section', undefined, { class: 'promise-preview', 'aria-live': 'polite', 'aria-atomic': 'true' });
     const buttons = [...step.variants, null].map((variant, position) => {
