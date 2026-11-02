@@ -37,7 +37,7 @@ function render() {
     const li = element('li');
     const link = element('a', undefined, { href: `#${item.id}` });
     link.append(
-      element('span', String(position + 1), { class: 'step-number' }),
+      element('span', String(position), { class: 'step-number' }),
       element('span', item.title, { class: 'step-title' })
     );
     if (position === index) link.setAttribute('aria-current', 'step');
@@ -46,7 +46,7 @@ function render() {
   }));
   content.replaceChildren();
   content.classList.remove('compact-entry', 'uniform-entry');
-  if (!['promises', 'entry', 'selfcheck'].includes(step.type)) content.append(element('p', `Schritt ${index + 1} von ${steps.length}`));
+  if (!['promises', 'entry', 'selfcheck'].includes(step.type)) content.append(element('p', `Schritt ${index} von ${steps.length - 1}`));
   const heading = element('h1', step.title, { tabindex: '-1' });
   if (['promises', 'entry', 'selfcheck'].includes(step.type)) heading.className = 'visually-hidden';
   content.append(heading);

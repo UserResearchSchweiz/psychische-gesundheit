@@ -2,6 +2,11 @@
 // Unterstützte Typen: intro, promises, choice, tree, complete.
 export const steps = [
   {
+    id: 'willkommen', type: 'intro', title: 'Start',
+    description: 'Willkommen zum Testing.',
+    body: 'Mit den Punkten oben kannst du die einzelnen Schritte öffnen.'
+  },
+  {
     id: 'start', type: 'promises', title: 'Versprechen',
     variants: [
       { title: 'Stärke deine psychische Gesundheit', subtitle: 'Entdecke einfache Tipps, die dir im Alltag guttun.' },
