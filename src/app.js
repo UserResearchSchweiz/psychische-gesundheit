@@ -45,7 +45,17 @@ function render() {
     return li;
   }));
   content.replaceChildren();
-  content.classList.remove('compact-entry', 'uniform-entry');
+  content.classList.remove('compact-entry', 'uniform-entry', 'start-page');
+  const browserBar = element('div', undefined, { class: 'browser-bar', 'aria-hidden': 'true' });
+  for (let dot = 0; dot < 3; dot++) browserBar.append(element('span'));
+  content.append(browserBar);
+  if (step.id === 'willkommen') {
+    content.classList.add('start-page');
+    const title = element('h1', 'www.wie-gehts-dir.ch', { tabindex: '-1' });
+    content.append(title);
+    title.focus();
+    return;
+  }
   if (!['promises', 'entry', 'selfcheck'].includes(step.type)) content.append(element('p', `Schritt ${index} von ${steps.length - 1}`));
   const heading = element('h1', step.title, { tabindex: '-1' });
   if (['promises', 'entry', 'selfcheck'].includes(step.type)) heading.className = 'visually-hidden';
