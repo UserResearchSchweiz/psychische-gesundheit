@@ -66,8 +66,8 @@ function render() {
   if (step.type === 'promises') {
     const controls = element('div', undefined, { class: 'promise-controls', role: 'group', 'aria-label': 'Nutzungsversprechen auswählen' });
     const preview = element('section', undefined, { class: 'promise-preview', 'aria-live': 'polite', 'aria-atomic': 'true' });
-    const buttons = step.variants.map((variant, position) => {
-      const control = button(String.fromCharCode(65 + position), () => {
+    const buttons = [...step.variants, null].map((variant, position) => {
+      const control = button(position === 3 ? 'Alle' : String.fromCharCode(65 + position), () => {
         activePromise = position;
         updatePromise();
       });
@@ -76,8 +76,27 @@ function render() {
     });
     function updatePromise() {
       buttons.forEach((control, position) => control.setAttribute('aria-pressed', String(position === activePromise)));
-      const variant = step.variants[activePromise];
-      preview.replaceChildren(element('h2', variant.title), element('p', variant.subtitle));
+      preview.classList.toggle('promise-comparison', activePromise === 3);
+      const variants = activePromise === 3 ? step.variants : [step.variants[activePromise]];
+      preview.replaceChildren(...variants.map((variant, position) => {
+        const site = element('article', undefined, { class: 'promise-site' });
+        if (activePromise === 3) site.append(element('p', String.fromCharCode(65 + position), { class: 'comparison-label' }));
+        const header = element('div', undefined, { class: 'wire-header', 'aria-hidden': 'true' });
+        header.append(element('span', undefined, { class: 'wire-logo' }));
+        const menu = element('div', undefined, { class: 'wire-menu' });
+        for (let i = 0; i < 3; i++) menu.append(element('span'));
+        header.append(menu);
+        const hero = element('div', undefined, { class: 'promise-hero' });
+        hero.append(element('h2', variant.title), element('p', variant.subtitle));
+        const blocks = element('div', undefined, { class: 'wire-blocks', 'aria-hidden': 'true' });
+        for (let i = 0; i < 3; i++) {
+          const block = element('div');
+          block.append(element('span'), element('span'));
+          blocks.append(block);
+        }
+        site.append(header, hero, blocks);
+        return site;
+      }));
     }
     preview.id = 'promise-preview';
     controls.append(...buttons);
