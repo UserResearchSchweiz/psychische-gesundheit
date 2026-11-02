@@ -141,7 +141,7 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 
 /* Reduzierter Browserrahmen für sämtliche Schritte. */
 main { position: relative; padding-top: calc(clamp(32px, 8vw, 112px) + 38px); }
-.browser-bar { position: absolute; top: 0; left: 0; right: 0; height: 38px; display: flex; align-items: center; gap: 7px; padding-inline: 16px; background: #e9e7e3; border-radius: 8px 8px 0 0; }
+.browser-bar { position: absolute; top: 0; left: 0; right: 0; height: 38px; display: flex; align-items: center; gap: 7px; padding-inline: 16px; background: #d5d2cc; border-radius: 8px 8px 0 0; }
 .browser-bar span { width: 10px; height: 10px; border-radius: 50%; background: #aaa7a2; }
 main.start-page { display: flex; align-items: center; justify-content: center; padding: 70px 24px 32px; }
-.start-page h1 { font-size: clamp(30px, 5vw, 64px); text-align: center; overflow-wrap: anywhere; margin: 0; }
+.start-page h1 { transform: translateY(-40px); font-size: clamp(30px, 5vw, 64px); text-align: center; overflow-wrap: anywhere; margin: 0; }
