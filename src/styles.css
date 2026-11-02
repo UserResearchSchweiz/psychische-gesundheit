@@ -178,3 +178,11 @@ main.start-page { display: flex; align-items: center; justify-content: center; p
 main.promises-page { padding-top: calc(clamp(32px, 8vw, 112px) + 14px); }
 .promises-page .promise-hero { padding-top: clamp(48px, 7vw, 84px); }
 .promises-page .promise-comparison .promise-hero { padding-top: 36px; }
+
+@media (min-width: 701px) {
+  .grouped-entry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+  .grouped-entry > h2, .grouped-entry > p, .grouped-entry > .entry-group:first-of-type { grid-column: 1 / -1; }
+  .compact-entry .grouped-entry > .entry-group:nth-of-type(2),
+  .compact-entry .grouped-entry > .entry-group:nth-of-type(3) { margin-top: 24px; }
+  .grouped-entry > .entry-group:not(:first-of-type) .entry-grid { grid-template-columns: 1fr; }
+}

@@ -120,6 +120,7 @@ function render() {
     content.append(controls);
     const panel = element('section', undefined, { class: 'entry-panel' });
     const card = variant.cards.find(item => item.id === cardId);
+    if (variant.groups && !card) panel.classList.add('grouped-entry');
     if ((variant.groups || variant.compact) && !card) content.classList.add('compact-entry');
     else content.classList.remove('compact-entry', 'uniform-entry');
     if (card) {
