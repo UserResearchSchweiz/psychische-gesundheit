@@ -296,7 +296,7 @@ function render() {
     });
     siteHeader.append(brand, menu);
     const hero = element('section', undefined, { class: 'website-hero', 'aria-labelledby': 'website-hero-title' });
-    const image = element('img', undefined, { src: './public/images/gespraech-suchen.png', alt: 'Kampagnenmotiv: Suche das Gespräch', class: 'website-hero-image', width: '340', height: '340' });
+    const image = element('img', undefined, { src: './public/images/sujet-spiegel.png', alt: 'Herzförmiger Spiegel vor einem roten Stern', class: 'website-hero-image', width: '340', height: '340' });
     const heroText = element('div');
     const promise = steps.find(item => item.type === 'promises').variants[0];
     heroText.append(element('h2', promise.title, { id: 'website-hero-title' }), element('p', promise.subtitle), element('a', 'Zum Selbstcheck →', { href: '#einstieg', class: 'website-cta' }));
