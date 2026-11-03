@@ -46,7 +46,7 @@ function render() {
     return li;
   }));
   content.replaceChildren();
-  content.classList.remove('compact-entry', 'uniform-entry', 'start-page', 'promises-page');
+  content.classList.remove('compact-entry', 'uniform-entry', 'start-page', 'promises-page', 'qa-page');
   const browserBar = element('div', undefined, { class: 'browser-bar', 'aria-hidden': 'true' });
   for (let dot = 0; dot < 3; dot++) browserBar.append(element('span'));
   content.append(browserBar);
@@ -57,9 +57,9 @@ function render() {
     title.focus();
     return;
   }
-  if (!['promises', 'entry', 'selfcheck'].includes(step.type)) content.append(element('p', `Schritt ${index} von ${steps.length - 1}`));
+  if (!['promises', 'entry', 'selfcheck', 'qa'].includes(step.type)) content.append(element('p', `Schritt ${index} von ${steps.length - 1}`));
   const heading = element('h1', step.title, { tabindex: '-1' });
-  if (['promises', 'entry', 'selfcheck'].includes(step.type)) heading.className = 'visually-hidden';
+  if (['promises', 'entry', 'selfcheck', 'qa'].includes(step.type)) heading.className = 'visually-hidden';
   content.append(heading);
   if (step.description) content.append(element('p', step.description));
   if (step.body) content.append(element('p', step.body));
@@ -216,6 +216,26 @@ function render() {
     status.textContent = `Ausgewählt: ${value.label}`;
   }
 
+  if (step.type === 'qa') {
+    content.classList.add('qa-page');
+    heading.classList.remove('visually-hidden');
+    heading.textContent = 'Eine Frage. Ein neuer Impuls.';
+    const grid = element('div', undefined, { class: 'qa-grid' });
+    step.cards.forEach((card, index) => {
+      const tile = element('details', undefined, { class: `qa-card qa-color-${index % 6}` });
+      const summary = element('summary');
+      summary.append(
+        element('span', card.category, { class: 'qa-category' }),
+        element('span', card.symbol, { class: 'qa-symbol', 'aria-hidden': 'true' }),
+        element('span', card.question, { class: 'qa-question' }),
+        element('span', undefined, { class: 'qa-toggle', 'aria-hidden': 'true' })
+      );
+      tile.append(summary, element('p', card.answer, { class: 'qa-answer' }));
+      grid.append(tile);
+    });
+    content.append(grid);
+  }
+
   if (step.type === 'choice') {
     const fieldset = element('fieldset');
     fieldset.append(element('legend', 'Bitte eine Option auswählen'));
@@ -266,7 +286,7 @@ function render() {
     checkAnswers.length = 0;
     route(steps[0].id);
   }));
-  if (!['promises', 'entry', 'selfcheck'].includes(step.type)) content.append(navigation);
+  if (!['promises', 'entry', 'selfcheck', 'qa'].includes(step.type)) content.append(navigation);
   heading.focus();
 }
 

@@ -252,22 +252,64 @@ export const steps = [
     options: ['Immer', 'Meistens', 'Manchmal', 'Selten', 'Nie']
   },
   {
-    id: 'tree-testing', type: 'tree', title: 'Frage Antwort',
-    description: 'Beispielaufgabe: Wo würdest du Informationen zu Beratungsangeboten suchen?',
-    tree: [
-      { id: 'wissen', label: 'Wissen', children: [
-        { id: 'grundlagen', label: 'Grundlagen' },
-        { id: 'belastungen', label: 'Belastungen im Alltag' }
-      ] },
-      { id: 'aktiv', label: 'Selbst aktiv werden', children: [
-        { id: 'uebungen', label: 'Übungen' },
-        { id: 'gewohnheiten', label: 'Gewohnheiten' }
-      ] },
-      { id: 'unterstuetzung', label: 'Unterstützung', children: [
-        { id: 'beratung', label: 'Beratungsangebote' },
-        { id: 'austausch', label: 'Austausch mit anderen' }
-      ] }
-    ]
+    id: 'tree-testing', type: 'qa', title: 'Frage Antwort',
+    description: 'Was beschäftigt dich? Entdecke eine Frage und öffne die Antwort.',
+    cards: [
+    {
+        "category": "Kleine Schritte",
+        "question": "Was kann ich heute für meine Psyche tun?",
+        "answer": "Such dir etwas Kleines aus: eine Runde draussen gehen, eine nette Nachricht verschicken oder dir einen ruhigen Moment nehmen. Du musst nicht alles auf einmal verändern.",
+        "symbol": "✳"
+    },
+    {
+        "category": "Verbindung",
+        "question": "Wie bringe ich mehr Nähe in meinen Alltag?",
+        "answer": "Melde dich bei jemandem, mit dem du gern Zeit verbringst. Schlag ein Treffen vor oder frag nach, wie es der Person geht. Auch ein kurzer Austausch kann Verbindung schaffen.",
+        "symbol": "↗"
+    },
+    {
+        "category": "Neugier",
+        "question": "Muss ich gleich ein neues Hobby anfangen?",
+        "answer": "Es darf kleiner sein: Probier ein unbekanntes Gericht aus oder hör in ein neues Thema hinein. Vielleicht gibt es auch etwas, das dir früher Freude gemacht hat und das du wieder aufnehmen möchtest.",
+        "symbol": "✦"
+    },
+    {
+        "category": "Selbstwert",
+        "question": "Wie kann ich freundlicher mit mir umgehen?",
+        "answer": "Nimm bewusst wahr, was dir heute gelungen ist, und gönn dir dafür Anerkennung. Das muss keine grosse Leistung sein. Auch kleine Schritte zählen.",
+        "symbol": "○"
+    },
+    {
+        "category": "Gespräch beginnen",
+        "question": "Wie spreche ich jemanden an, um den ich mich sorge?",
+        "answer": "Such einen ungestörten Moment mit ausreichend Zeit. Beschreibe behutsam, welche Veränderung dir aufgefallen ist, und frage, wie es der Person damit geht. Lass ihr Raum zu erzählen.",
+        "symbol": "“"
+    },
+    {
+        "category": "Zuhören",
+        "question": "Was, wenn ich keine Lösung habe?",
+        "answer": "Du musst das Problem nicht lösen. Aufmerksam zuhören, nachfragen und Gefühle ernst nehmen ist bereits wertvoll. Verzichte auf vorschnelle Ratschläge oder eigene Diagnosen.",
+        "symbol": "…"
+    },
+    {
+        "category": "Zeit lassen",
+        "question": "Was, wenn die andere Person nicht reden möchte?",
+        "answer": "Respektiere das und dränge nicht weiter. Vielleicht passt ein anderer Zeitpunkt besser. Du kannst signalisieren, dass du auch später noch für ein Gespräch da bist.",
+        "symbol": "↺"
+    },
+    {
+        "category": "Eigene Grenzen",
+        "question": "Wie bleibe ich für andere da, ohne mich zu überfordern?",
+        "answer": "Achte auf deine eigenen Kräfte. Du darfst eine Pause brauchen und sagen, wenn du nicht weiterweisst. Du musst die Verantwortung nicht allein tragen; auch Angehörige können sich beraten lassen.",
+        "symbol": "∿"
+    },
+    {
+        "category": "Unterstützung",
+        "question": "Darf ich um Hilfe bitten, bevor alles zu viel wird?",
+        "answer": "Überlege, wobei du Entlastung gebrauchen könntest, und sprich jemanden gezielt darauf an. Unterstützung anzunehmen gehört ebenfalls dazu, für die eigene Psyche zu sorgen.",
+        "symbol": "+"
+    }
+]
   },
   {
     id: 'konzept', type: 'choice', title: 'Website',

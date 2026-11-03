@@ -192,3 +192,28 @@ main.promises-page { padding-top: calc(clamp(32px, 8vw, 112px) + 14px); }
 .check-ctas button { display: inline-block; background: #292929; color: white; padding: 12px 18px; border-radius: 6px; text-decoration: none; }
 .check-ctas button:hover { background: #444; }
 @media (max-width: 480px) { .check-options { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); } }
+
+/* Spielerische Fragekarten: native Details bleiben per Tastatur bedienbar. */
+.qa-page > h1 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 12px; }
+.qa-page > p { color: #62596a; font-size: 19px; margin-bottom: 32px; }
+.qa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.qa-card { background: var(--qa-color); color: #322a36; border: 1px solid rgb(50 42 54 / 10%); border-radius: 18px; overflow: hidden; box-shadow: 0 5px 0 rgb(50 42 54 / 5%); }
+.qa-color-0 { --qa-color: #ffe785; }
+.qa-color-1 { --qa-color: #f4cce6; }
+.qa-color-2 { --qa-color: #cfe2d2; }
+.qa-color-3 { --qa-color: #d9d4ed; }
+.qa-color-4 { --qa-color: #f5d4b7; }
+.qa-color-5 { --qa-color: #cce2e9; }
+.qa-card summary { list-style: none; display: flex; flex-direction: column; min-height: 258px; padding: 22px; position: relative; }
+.qa-card summary::-webkit-details-marker { display: none; }
+.qa-category { font-size: 12px; letter-spacing: 0; text-transform: uppercase; padding-right: 30px; }
+.qa-symbol { font-size: 40px; line-height: 1; margin-block: 20px 14px; font-weight: 300; }
+.qa-question { font-size: 23px; line-height: 1.2; font-weight: 700; padding-bottom: 28px; }
+.qa-toggle { position: absolute; right: 18px; bottom: 18px; width: 28px; height: 28px; background: rgb(255 255 255 / 55%); border-radius: 50%; display: grid; place-items: center; font-size: 22px; }
+.qa-toggle::before { content: '+'; }
+.qa-card[open] .qa-toggle::before { content: '−'; }
+.qa-card[open] summary { min-height: 0; }
+.qa-card summary:hover { background: rgb(255 255 255 / 15%); }
+.qa-answer { margin: 0 22px 24px; border-top: 1px solid rgb(50 42 54 / 18%); padding-top: 18px; font-size: 17px; line-height: 1.5; }
+@media (max-width: 900px) { .qa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .qa-grid { grid-template-columns: 1fr; } .qa-card summary { min-height: 220px; } }
