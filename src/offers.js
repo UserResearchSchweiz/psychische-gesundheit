@@ -52,30 +52,15 @@ export function renderOffers(host) {
   }
   const cantons = [['', 'Alle Kantone'], ['AG','Aargau'], ['AR','Appenzell Ausserrhoden'], ['AI','Appenzell Innerrhoden'], ['BL','Basel-Landschaft'], ['BS','Basel-Stadt'], ['BE','Bern'], ['FR','Freiburg'], ['GE','Genf'], ['GL','Glarus'], ['GR','Graubünden'], ['JU','Jura'], ['LU','Luzern'], ['NE','Neuenburg'], ['NW','Nidwalden'], ['OW','Obwalden'], ['SG','St. Gallen'], ['SH','Schaffhausen'], ['SZ','Schwyz'], ['SO','Solothurn'], ['TG','Thurgau'], ['TI','Tessin'], ['UR','Uri'], ['VD','Waadt'], ['VS','Wallis'], ['ZG','Zug'], ['ZH','Zürich']];
   mainFilters.append(searchLabel, select('In welchem Kanton?', 'canton', cantons), select('Welche Hilfe suchst du?', 'type', [['','Alle Arten'], ['orientierung','Erste Orientierung'], ['beratung','Beratung und Gespräch'], ['therapie','Therapie finden'], ['selbsthilfe','Austausch und Selbsthilfe'], ['alltag','Entlastung im Alltag'], ['notfall','Hilfe im Notfall']]));
-  const more = el('details', undefined, { class: 'offers-more' });
-  more.append(el('summary', 'Weitere Filter: Zielgruppe und Notfallhilfe'));
-  const extra = el('div', undefined, { class: 'offers-extra' });
-  extra.append(select('Für wen suchst du?', 'group', [['','Alle Zielgruppen'], ['erwachsene','Erwachsene'], ['jugendliche','Kinder und Jugendliche'], ['aeltere','Ältere Menschen'], ['angehoerige','Angehörige und Bezugspersonen'], ['fachpersonen','Fachpersonen']]));
-  function checkbox(text, key) {
-    const label = el('label', undefined, { class: 'offers-checkbox' });
-    const input = el('input', undefined, { type: 'checkbox' });
-    input.checked = state[key];
-    input.defaultChecked = state[key];
-    input.addEventListener('change', () => { state[key] = input.checked; update(); });
-    label.append(input, document.createTextNode(text));
-    return label;
-  }
-  extra.append(checkbox('Nur Hilfe im Notfall anzeigen', 'emergency'));
-  more.append(extra);
-  const national = checkbox('Schweizweite Angebote mitanzeigen', 'national');
+  mainFilters.append(select('Für wen suchst du?', 'group', [['','Alle Zielgruppen'], ['erwachsene','Erwachsene'], ['jugendliche','Kinder und Jugendliche'], ['aeltere','Ältere Menschen'], ['angehoerige','Angehörige und Bezugspersonen'], ['fachpersonen','Fachpersonen']]));
   const reset = el('button', 'Filter zurücksetzen', { type: 'reset', class: 'offers-reset' });
   form.addEventListener('reset', () => {
     Object.assign(state, { query: '', canton: '', type: '', group: '', national: true, emergency: false });
     update();
   });
   const tools = el('div', undefined, { class: 'offers-filter-tools' });
-  tools.append(national, reset);
-  form.append(mainFilters, tools, more);
+  tools.append(reset);
+  form.append(mainFilters, tools);
   const count = el('p', '', { role: 'status', class: 'offers-count' });
   const results = el('div', undefined, { class: 'offers-results' });
   function update() {
