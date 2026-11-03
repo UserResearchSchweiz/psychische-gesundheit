@@ -33,7 +33,7 @@ export function renderOffers(host) {
   const state = { query: '', canton: '', type: '', group: '', national: true, emergency: false };
   const intro = el('p', 'Du musst noch nicht genau wissen, welche Hilfe passt. Suche nach einem Stichwort oder grenze die Angebote ein. ', { class: 'offers-lead' });
   const emergency = el('span', 'Bei unmittelbarer Gefahr oder einem medizinischen Notfall wähle die Sanität: ');
-  emergency.append(el('a', '144', { href: 'tel:144' }));
+  emergency.append(el('strong', '144'));
   intro.append(emergency);
   const form = el('form', undefined, { class: 'offers-filters', role: 'search', 'aria-label': 'Unterstützungsangebote filtern' });
   form.addEventListener('submit', event => event.preventDefault());
@@ -72,8 +72,7 @@ export function renderOffers(host) {
       const row = el('article', undefined, { class: 'offers-result' });
       const copy = el('div');
       copy.append(el('span', item.region === 'CH' ? 'Schweizweit' : item.region === 'BE' ? 'Bern' : 'Basel-Stadt / Basel-Landschaft', { class: 'offers-region' }), el('h3', item.title), el('p', item.text));
-      const attrs = item.url.startsWith('tel:') ? { href: item.url } : { href: item.url, target: '_blank', rel: 'noopener noreferrer' };
-      row.append(copy, el('a', item.action || 'Zum Angebot ↗', attrs));
+      row.append(copy);
       results.append(row);
     });
   }

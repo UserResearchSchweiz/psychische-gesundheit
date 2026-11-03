@@ -13,7 +13,15 @@ const links = document.querySelector('#step-links');
 function element(tag, text, attributes = {}) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
-  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  const externalReference = tag === 'a' && attributes.href && !attributes.href.startsWith('#');
+  for (const [name, value] of Object.entries(attributes)) {
+    if (externalReference && ['href', 'target', 'rel'].includes(name)) continue;
+    node.setAttribute(name, value);
+  }
+  if (externalReference) {
+    node.setAttribute('aria-disabled', 'true');
+    node.setAttribute('title', 'Beispiel im Prototyp – ohne externe Verlinkung');
+  }
   return node;
 }
 

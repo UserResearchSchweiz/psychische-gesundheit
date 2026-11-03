@@ -409,3 +409,5 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .offers-filter-tools { justify-content: flex-end; }
 @media (max-width: 1000px) { .offers-main-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .offers-main-filters > label:first-child { grid-column: auto; } }
 @media (max-width: 560px) { .offers-main-filters { grid-template-columns: 1fr; } }
+
+a[aria-disabled="true"] { cursor: default; }
