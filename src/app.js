@@ -290,7 +290,20 @@ function render() {
       group.links.forEach(([label, href]) => section.append(element('a', label, { href })));
       menuNav.append(section);
     });
+    const menuClose = button('Schliessen ×', () => { menu.open = false; menu.querySelector('summary').focus(); });
+    menuClose.className = 'website-menu-close';
+    menuNav.prepend(menuClose);
     menu.append(menuNav);
+    const shade = element('div', undefined, { class: 'website-menu-shade', 'aria-hidden': 'true', hidden: '' });
+    shade.addEventListener('click', () => { menu.open = false; menu.querySelector('summary').focus(); });
+    menu.addEventListener('toggle', () => {
+      shade.hidden = !menu.open;
+      page.classList.toggle('website-menu-open', menu.open);
+      brand.inert = menu.open;
+      [...page.children].forEach(node => {
+        if (node !== siteHeader && node !== shade) node.inert = menu.open;
+      });
+    });
     menu.addEventListener('keydown', event => {
       if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
     });
@@ -312,7 +325,7 @@ function render() {
     situations.append(cards);
     const footer = element('footer', undefined, { class: 'website-footer' });
     footer.append(element('p', 'Wie geht’s dir? · Psychische Gesundheit stärken'), element('a', 'Fragen und Antworten entdecken →', { href: '#tree-testing' }));
-    page.append(siteHeader, hero, situations, footer);
+    page.append(siteHeader, hero, situations, footer, shade);
     content.append(page);
   }
 
