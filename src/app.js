@@ -26,13 +26,71 @@ function route(id) {
   window.location.hash = id;
 }
 
+function renderSelfcheck(step, content) {
+    const panel = element('section', undefined, { class: 'selfcheck' });
+    content.append(panel);
+    function drawCheck(focus = false) {
+      panel.replaceChildren();
+      if (checkPage === step.questions.length) {
+        const result = getCheckResult(checkAnswers);
+        const title = element('h2', result.title, { tabindex: '-1' });
+        panel.append(element('p', 'Deine nächsten Schritte · Prototyp', { class: 'check-progress' }), title, element('p', result.text));
+        const list = element('ul');
+        result.bullets.forEach(text => list.append(element('li', text)));
+        const ctas = element('div', undefined, { class: 'check-ctas' });
+        result.ctas.forEach(cta => ctas.append(element('button', cta.label, { type: 'button', 'aria-label': `${cta.label} (Beispiel ohne Funktion)` })));
+        panel.append(list, ctas, element('p', 'Research-Demo: Diese Handlungsoptionen folgen einer vereinfachten Regel anhand deiner fünf Stimmungsantworten. Sie sind keine Originalauswertung und keine Diagnose. Alter und Geschlecht werden nicht ausgewertet. Deine Angaben bleiben nur bis zum Neuladen im Browser. Die Buttons sind Beispiele ohne Verlinkung.', { class: 'check-note' }));
+        const actions = element('div', undefined, { class: 'check-actions' });
+        actions.append(button('Zurück zu meinen Antworten', () => { checkPage--; drawCheck(true); }), button('Erneut ausfüllen', () => {
+          checkAnswers.length = 0; checkPage = 0; drawCheck(true);
+        }));
+        panel.append(actions);
+        if (focus) title.focus();
+        return;
+      }
+      const progress = element('p', `Schritt ${checkPage + 1} von ${step.questions.length}`, { class: 'check-progress' });
+      const meter = element('progress', undefined, { max: String(step.questions.length), value: String(checkPage + 1), 'aria-label': 'Fortschritt im Selbstcheck' });
+      const question = step.questions[checkPage];
+      const options = question.options || step.options;
+      const prompt = element('h2', question.text, { tabindex: '-1' });
+      panel.append(progress, meter, prompt);
+      const form = element('form');
+      const fieldset = element('fieldset', undefined, { class: 'check-options' });
+      fieldset.style.setProperty('--option-count', String(options.length));
+      fieldset.append(element('legend', question.text));
+      const next = element('button', checkPage === step.questions.length - 1 ? 'Zu deinen nächsten Schritten' : 'Weiter', { type: 'submit' });
+      next.disabled = checkAnswers[checkPage] === undefined;
+      options.forEach((option, position) => {
+        const label = element('label');
+        const input = element('input', undefined, { type: 'radio', name: 'check-answer', value: String(position), required: '' });
+        input.checked = checkAnswers[checkPage] === position;
+        input.addEventListener('change', () => { checkAnswers[checkPage] = position; next.disabled = false; });
+        label.append(input, element('span', option));
+        fieldset.append(label);
+      });
+      const actions = element('div', undefined, { class: 'check-actions' });
+      if (checkPage > 0) actions.append(button('Zurück', () => { checkPage--; drawCheck(true); }));
+      actions.append(next);
+      form.append(fieldset, actions);
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (checkAnswers[checkPage] === undefined) return;
+        checkPage++; drawCheck(true);
+      });
+      panel.append(form);
+      if (focus) prompt.focus();
+    }
+    drawCheck();
+
+}
+
 function render() {
   const id = window.location.hash.slice(1);
   const [stepId, variantId = 'a', cardId] = id.split('/');
   const found = steps.findIndex(step => step.id === stepId);
   const index = found >= 0 ? found : 0;
   const step = steps[index];
-  if (found < 0 || (step.type !== 'entry' && id !== step.id)) history.replaceState(null, '', `#${step.id}`);
+  if (found < 0 || (!['entry', 'website'].includes(step.type) && id !== step.id)) history.replaceState(null, '', `#${step.id}`);
   document.title = `${step.title} – Research-Prototyp`;
   links.replaceChildren(...steps.map((item, position) => {
     const li = element('li');
@@ -155,60 +213,7 @@ function render() {
 
   if (step.type === 'selfcheck') {
     heading.classList.remove('visually-hidden');
-    const panel = element('section', undefined, { class: 'selfcheck' });
-    content.append(panel);
-    function drawCheck(focus = false) {
-      panel.replaceChildren();
-      if (checkPage === step.questions.length) {
-        const result = getCheckResult(checkAnswers);
-        const title = element('h2', result.title, { tabindex: '-1' });
-        panel.append(element('p', 'Deine nächsten Schritte · Prototyp', { class: 'check-progress' }), title, element('p', result.text));
-        const list = element('ul');
-        result.bullets.forEach(text => list.append(element('li', text)));
-        const ctas = element('div', undefined, { class: 'check-ctas' });
-        result.ctas.forEach(cta => ctas.append(element('button', cta.label, { type: 'button', 'aria-label': `${cta.label} (Beispiel ohne Funktion)` })));
-        panel.append(list, ctas, element('p', 'Research-Demo: Diese Handlungsoptionen folgen einer vereinfachten Regel anhand deiner fünf Stimmungsantworten. Sie sind keine Originalauswertung und keine Diagnose. Alter und Geschlecht werden nicht ausgewertet. Deine Angaben bleiben nur bis zum Neuladen im Browser. Die Buttons sind Beispiele ohne Verlinkung.', { class: 'check-note' }));
-        const actions = element('div', undefined, { class: 'check-actions' });
-        actions.append(button('Zurück zu meinen Antworten', () => { checkPage--; drawCheck(true); }), button('Erneut ausfüllen', () => {
-          checkAnswers.length = 0; checkPage = 0; drawCheck(true);
-        }));
-        panel.append(actions);
-        if (focus) title.focus();
-        return;
-      }
-      const progress = element('p', `Schritt ${checkPage + 1} von ${step.questions.length}`, { class: 'check-progress' });
-      const meter = element('progress', undefined, { max: String(step.questions.length), value: String(checkPage + 1), 'aria-label': 'Fortschritt im Selbstcheck' });
-      const question = step.questions[checkPage];
-      const options = question.options || step.options;
-      const prompt = element('h2', question.text, { tabindex: '-1' });
-      panel.append(progress, meter, prompt);
-      const form = element('form');
-      const fieldset = element('fieldset', undefined, { class: 'check-options' });
-      fieldset.style.setProperty('--option-count', String(options.length));
-      fieldset.append(element('legend', question.text));
-      const next = element('button', checkPage === step.questions.length - 1 ? 'Zu deinen nächsten Schritten' : 'Weiter', { type: 'submit' });
-      next.disabled = checkAnswers[checkPage] === undefined;
-      options.forEach((option, position) => {
-        const label = element('label');
-        const input = element('input', undefined, { type: 'radio', name: 'check-answer', value: String(position), required: '' });
-        input.checked = checkAnswers[checkPage] === position;
-        input.addEventListener('change', () => { checkAnswers[checkPage] = position; next.disabled = false; });
-        label.append(input, element('span', option));
-        fieldset.append(label);
-      });
-      const actions = element('div', undefined, { class: 'check-actions' });
-      if (checkPage > 0) actions.append(button('Zurück', () => { checkPage--; drawCheck(true); }));
-      actions.append(next);
-      form.append(fieldset, actions);
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        if (checkAnswers[checkPage] === undefined) return;
-        checkPage++; drawCheck(true);
-      });
-      panel.append(form);
-      if (focus) prompt.focus();
-    }
-    drawCheck();
+    renderSelfcheck(step, content);
   }
 
   const status = element('p', '', { role: 'status' });
@@ -280,20 +285,20 @@ function render() {
     const menuNav = element('nav', undefined, { 'aria-label': 'Website-Navigation', class: 'website-menu-panel' });
     const menuGroups = [
       { title: 'Für mich', links: [
-        ['Meine Psyche stärken', '#nutzungsversprechen/c/gesund', '6 Impulse · Tipps für den Alltag · Wie-geht’s-dir-App'],
-        ['Verstehen, wie es mir geht', '#nutzungsversprechen/c/verstehen', 'Gefühle und Belastungen · Emotionen ABC'],
-        ['Selbstcheck', '#einstieg'],
-        ['Unterstützung finden', '#nutzungsversprechen/c/hilfe', 'Adressen und Angebote · Orientierung für nächste Schritte']
+        ['Meine Psyche stärken', '#konzept/gesund', '6 Impulse · Tipps für den Alltag · Wie-geht’s-dir-App'],
+        ['Verstehen, wie es mir geht', '#konzept/verstehen', 'Gefühle und Belastungen · Emotionen ABC'],
+        ['Selbstcheck', '#konzept/selbstcheck'],
+        ['Unterstützung finden', '#konzept/hilfe', 'Adressen und Angebote · Orientierung für nächste Schritte']
       ] },
       { title: 'Für jemanden', links: [
-        ['Verstehen, was los ist', '#nutzungsversprechen/c/verstehen', 'Veränderungen wahrnehmen · Belastungen verstehen'],
-        ['Ein Gespräch führen', '#nutzungsversprechen/c/gespraeche', 'Gesprächstipps · Gesprächseinstiege · Bänkli für Gespräche'],
-        ['Unterstützen und Grenzen erkennen', '#nutzungsversprechen/c/begleiten', 'Für andere da sein · Eigene Entlastung · Weiterführende Hilfe']
+        ['Verstehen, was los ist', '#konzept/verstehen', 'Veränderungen wahrnehmen · Belastungen verstehen'],
+        ['Ein Gespräch führen', '#konzept/gespraeche', 'Gesprächstipps · Gesprächseinstiege · Bänkli für Gespräche'],
+        ['Unterstützen und Grenzen erkennen', '#konzept/begleiten', 'Für andere da sein · Eigene Entlastung · Weiterführende Hilfe']
       ] },
       { title: 'Für meine Arbeit', links: [
-        ['Psychische Gesundheit fördern', '#nutzungsversprechen/c/institutionen', 'Schule · Jugendarbeit · Arbeitswelt · Gemeinden'],
-        ['Material finden und einsetzen', '#nutzungsversprechen/c/institutionen', 'Toolkits für Schulen und Arbeitgebende · Unterrichtsmaterial · Broschüren und Kampagnenmaterial · Impulse in vielen Sprachen'],
-        ['Angebote und Fachinputs finden', '#abschluss', 'Schulungen · Beratung · Unterstützungsangebote']
+        ['Psychische Gesundheit fördern', '#konzept/institutionen', 'Schule · Jugendarbeit · Arbeitswelt · Gemeinden'],
+        ['Material finden und einsetzen', '#konzept/institutionen', 'Toolkits für Schulen und Arbeitgebende · Unterrichtsmaterial · Broschüren und Kampagnenmaterial · Impulse in vielen Sprachen'],
+        ['Angebote und Fachinputs finden', '#konzept/angebote', 'Schulungen · Beratung · Unterstützungsangebote']
       ] },
       { title: 'Mehr zur Kampagne', links: [
         ['Warum diese Kampagne', 'https://www.wie-gehts-dir.ch/warum-diese-kampagne'],
@@ -378,23 +383,60 @@ function render() {
       if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
     });
     siteHeader.append(brand, menu);
+    // Website-Unterseiten behalten Schritt 5 und den simulierten Browserrahmen.
+    const subpage = id.split('/')[1];
+    const topics = steps.find(item => item.type === 'entry').variants[2].cards;
+    const topic = topics.find(item => item.id === subpage);
+    if (subpage) {
+      const sub = element('section', undefined, { class: `website-subpage qa-color-${Math.max(0, topics.indexOf(topic)) % 6}` });
+      sub.append(element('a', '← Zurück zur Startseite', { href: '#konzept', class: 'website-back' }));
+      const subTitle = subpage === 'selbstcheck' ? 'Selbstcheck' : subpage === 'ki-coach' ? 'Chatte mit KI-Coach' : subpage === 'angebote' ? 'Adressen und Angebote' : topic?.title || 'Seite nicht gefunden';
+      const title = element('h2', subTitle, { tabindex: '-1' });
+      sub.append(title);
+      document.title = `${subTitle} – Website-Prototyp`;
+      if (subpage === 'selbstcheck') {
+        renderSelfcheck(steps.find(item => item.type === 'selfcheck'), sub);
+      } else {
+        const text = subpage === 'ki-coach'
+          ? 'Hier könnte dich ein KI-Coach dabei unterstützen, deine Gedanken zu sortieren und passende Inhalte zu entdecken. Diese Seite zeigt nur das Konzept; es gibt keinen aktiven Chat.'
+          : subpage === 'angebote'
+          ? 'Finde einen Einstieg zu Beratung und Unterstützung – für dich oder für jemanden, den du begleitest.'
+          : topic ? 'Entdecke erste Anregungen und mögliche nächste Schritte zu diesem Thema.' : 'Diese Unterseite ist im Prototyp noch nicht vorhanden.';
+        sub.append(element('p', text));
+        const points = subpage === 'ki-coach' ? ['Fragen zur psychischen Gesundheit stellen', 'Gedanken und Bedürfnisse reflektieren', 'Passende Informationen und Angebote entdecken']
+          : subpage === 'angebote' ? ['Persönliche Beratung vor Ort kennenlernen', 'Online-Angebote entdecken', 'Auch als Angehörige Unterstützung suchen'] : topic?.items || [];
+        const list = element('ul');
+        points.forEach(item => list.append(element('li', item)));
+        sub.append(list);
+        const related = element('div', undefined, { class: 'website-related' });
+        related.append(element('a', 'Fragen und Antworten entdecken', { href: '#tree-testing' }), element('a', 'Zum Selbstcheck', { href: '#konzept/selbstcheck' }));
+        if (subpage !== 'angebote') related.append(element('a', 'Adressen und Angebote', { href: '#konzept/angebote' }));
+        else related.append(element('a', 'Anlaufstellen auf wie-gehts-dir.ch ansehen ↗', { href: 'https://www.wie-gehts-dir.ch/adressen-und-angebote/ich-suche-unterstuetzung', target: '_blank', rel: 'noopener noreferrer' }));
+        sub.append(related);
+      }
+      page.append(siteHeader, sub, shade);
+      content.append(page);
+      title.focus();
+      return;
+    }
+
     const hero = element('section', undefined, { class: 'website-hero', 'aria-labelledby': 'website-hero-title' });
     const image = element('img', undefined, { src: './public/images/sujet-spiegel.png', alt: 'Herzförmiger Spiegel vor einem roten Stern', class: 'website-hero-image', width: '340', height: '340' });
     const heroText = element('div');
     const promise = steps.find(item => item.type === 'promises').variants[0];
     const heroActions = element('div', undefined, { class: 'website-hero-actions' });
     const coachNote = element('p', 'Der KI-Coach ist in diesem Prototyp noch nicht verfügbar.', { class: 'website-coach-note', role: 'status', hidden: '' });
-    const coach = button('', () => { coachNote.hidden = !coachNote.hidden; });
+    const coach = button('', () => route('konzept/ki-coach'));
     coach.className = 'website-cta website-coach';
     coach.append(element('span', '✦', { 'aria-hidden': 'true', class: 'website-ai-icon' }), document.createTextNode('Chatte mit KI-Coach'));
-    heroActions.append(element('a', 'Zum Selbstcheck →', { href: '#einstieg', class: 'website-cta' }), coach);
+    heroActions.append(element('a', 'Zum Selbstcheck →', { href: '#konzept/selbstcheck', class: 'website-cta' }), coach);
     heroText.append(element('h2', promise.title, { id: 'website-hero-title' }), element('p', promise.subtitle), heroActions, coachNote);
     hero.append(image, heroText);
     const situations = element('section', undefined, { class: 'website-situations', 'aria-labelledby': 'website-situations-title' });
     situations.append(element('h2', 'Was möchtest du für die psychische Gesundheit tun?', { id: 'website-situations-title' }));
     const cards = element('div', undefined, { class: 'website-card-grid' });
     steps.find(item => item.type === 'entry').variants[2].cards.forEach((card, index) => {
-      const link = element('a', undefined, { href: `#nutzungsversprechen/c/${card.id}`, class: `website-topic qa-color-${index % 6}` });
+      const link = element('a', undefined, { href: `#konzept/${card.id}`, class: `website-topic qa-color-${index % 6}` });
       link.append(element('h3', card.title), element('span', '↗', { 'aria-hidden': 'true' }));
       cards.append(link);
     });
@@ -402,7 +444,7 @@ function render() {
     const offers = element('section', undefined, { class: 'website-offers', 'aria-labelledby': 'website-offers-title' });
     offers.append(element('img', undefined, { src: './public/images/sujet-beziehungen.png', alt: 'Zwei Tassen vor einem gelben Herz', loading: 'lazy', width: '280', height: '280' }));
     const offersText = element('div');
-    offersText.append(element('h2', 'Adressen und Angebote', { id: 'website-offers-title' }), element('p', 'Du möchtest mit jemandem sprechen oder suchst Unterstützung? Entdecke passende Anlaufstellen und Angebote – für dich oder für jemanden in deinem Umfeld.'), element('a', 'Unterstützung finden →', { href: '#nutzungsversprechen/c/hilfe', class: 'website-cta' }));
+    offersText.append(element('h2', 'Adressen und Angebote', { id: 'website-offers-title' }), element('p', 'Du möchtest mit jemandem sprechen oder suchst Unterstützung? Entdecke passende Anlaufstellen und Angebote – für dich oder für jemanden in deinem Umfeld.'), element('a', 'Unterstützung finden →', { href: '#konzept/angebote', class: 'website-cta' }));
     offers.append(offersText);
     const news = element('section', undefined, { class: 'website-news', 'aria-labelledby': 'website-news-title' });
     const newsHeader = element('div', undefined, { class: 'website-section-heading' });

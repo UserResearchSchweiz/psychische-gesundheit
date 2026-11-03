@@ -322,3 +322,13 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-hero-actions > a.website-cta { border: 1px solid #9b7900; }
 
 .website-news-card img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+
+.website-subpage { min-height: 600px; padding: 40px clamp(24px, 6vw, 80px) 64px; background: var(--qa-color, #f2eee6); }
+.website-back { display: inline-block; color: inherit; margin-bottom: 36px; text-decoration: none; border-bottom: 1px solid currentColor; }
+.website-subpage > h2 { max-width: 820px; font-size: clamp(30px, 4vw, 46px); line-height: 1.15; margin: 0 0 28px; }
+.website-subpage > p, .website-subpage > ul { max-width: 760px; font-size: 21px; line-height: 1.55; }
+.website-subpage > ul { padding-left: 24px; margin-block: 28px; }
+.website-subpage > ul li { margin-block: 12px; }
+.website-related { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.website-related a { color: inherit; padding: 12px 16px; background: #fff; border: 1px solid #c8c3c9; border-radius: 8px; text-decoration: none; }
+.website-subpage .selfcheck { padding-top: 0; }
