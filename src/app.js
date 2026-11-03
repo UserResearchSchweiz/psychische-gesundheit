@@ -388,6 +388,7 @@ function render() {
     const topics = steps.find(item => item.type === 'entry').variants[2].cards;
     const topic = topics.find(item => item.id === subpage);
     if (subpage) {
+      if (subpage === 'ki-coach') page.classList.add('website-coach-page');
       const colorClass = `qa-color-${Math.max(0, topics.indexOf(topic)) % 6}`;
       siteHeader.classList.add(colorClass, 'website-subpage-header');
       const sub = element('section', undefined, { class: `website-subpage ${colorClass}` });
