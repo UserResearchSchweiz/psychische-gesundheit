@@ -44,3 +44,7 @@ Die sechs Testaufgaben und Texte konkretisieren, danach das Web-Konzept und die 
 ## Selbstcheck
 
 Sieben Schritte: fünf an den Originalablauf angelehnte Stimmungsfragen, Alter und Geschlecht (jeweils auch ohne Angabe). Die Fragen sind redaktionell umformuliert. Die Originalauswertung erfolgt serverseitig und konnte nicht verifiziert werden. Deshalb ist `src/check-result.js` ausdrücklich eine Research-Demo mit drei Handlungsoptionen, keine Nachbildung der klinischen oder originalen Bewertung. Häufige Belastungen und seltene positive Gefühle bestimmen die Demo-Verzweigung; demografische Angaben ändern sie nicht. Vor produktivem Einsatz sind Originalregeln und Ergebnistexte mit dem Betreiber abzustimmen. Keine Speicherung oder Übermittlung der Antworten.
+
+## Website-Konzept (Schritt 5)
+
+Startseitenvariante mit Kampagnenlogo und quadratischem Originalmotiv, Versprechen A, lokal verlinktem Selbstcheck und den sechs Themen aus Einstieg C. Die Menüstruktur ist an die Originalwebsite angelehnt und auf die verfügbaren Prototyp-Inhalte angepasst. Original-Assets aus https://www.wie-gehts-dir.ch/assets/images/logos/logo.svg und https://www.wie-gehts-dir.ch/assets/images/contentImages/kampagne_2026/header/desktop/260818_PMS_WGD_W2_Header-Visual_850x850_D3.png. Nutzung als Research-Referenz; keine externen Tracking-Skripte übernommen.

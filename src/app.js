@@ -47,7 +47,7 @@ function render() {
   }));
   document.body.classList.remove('overlay-open');
   content.replaceChildren();
-  content.classList.remove('compact-entry', 'uniform-entry', 'start-page', 'promises-page', 'qa-page');
+  content.classList.remove('compact-entry', 'uniform-entry', 'start-page', 'promises-page', 'qa-page', 'website-page');
   const browserBar = element('div', undefined, { class: 'browser-bar', 'aria-hidden': 'true' });
   for (let dot = 0; dot < 3; dot++) browserBar.append(element('span'));
   content.append(browserBar);
@@ -58,9 +58,9 @@ function render() {
     title.focus();
     return;
   }
-  if (!['promises', 'entry', 'selfcheck', 'qa'].includes(step.type)) content.append(element('p', `Schritt ${index} von ${steps.length - 1}`));
+  if (!['promises', 'entry', 'selfcheck', 'qa', 'website'].includes(step.type)) content.append(element('p', `Schritt ${index} von ${steps.length - 1}`));
   const heading = element('h1', step.title, { tabindex: '-1' });
-  if (['promises', 'entry', 'selfcheck', 'qa'].includes(step.type)) heading.className = 'visually-hidden';
+  if (['promises', 'entry', 'selfcheck', 'qa', 'website'].includes(step.type)) heading.className = 'visually-hidden';
   content.append(heading);
   if (step.description) content.append(element('p', step.description));
   if (step.body) content.append(element('p', step.body));
@@ -269,6 +269,53 @@ function render() {
     content.append(grid);
   }
 
+  if (step.type === 'website') {
+    content.classList.add('website-page');
+    const page = element('div', undefined, { class: 'website-home' });
+    const siteHeader = element('header', undefined, { class: 'website-header' });
+    const brand = element('a', undefined, { href: '#konzept', 'aria-label': 'Wie geht’s dir? Startseite' });
+    brand.append(element('img', undefined, { src: './public/images/wie-gehts-dir-logo.svg', alt: 'Wie geht’s dir?', class: 'website-logo' }));
+    const menu = element('details', undefined, { class: 'website-menu' });
+    menu.append(element('summary', 'Menü ☰'));
+    const menuNav = element('nav', undefined, { 'aria-label': 'Website-Navigation', class: 'website-menu-panel' });
+    const menuGroups = [
+      { title: 'Psyche stärken', links: [['Selbstcheck', '#einstieg'], ['Tipps und Impulse für den Alltag', '#nutzungsversprechen/c/gesund'], ['Gefühle und Belastungen verstehen', '#nutzungsversprechen/c/verstehen']] },
+      { title: 'Darüber reden', links: [['Fragen und Antworten', '#tree-testing'], ['Gespräche und Beziehungen', '#nutzungsversprechen/c/gespraeche']] },
+      { title: 'Unterstützung finden', links: [['Hilfe für mich', '#nutzungsversprechen/c/hilfe'], ['Andere begleiten', '#nutzungsversprechen/c/begleiten']] },
+      { title: 'Für Fachpersonen und Gemeinden', links: [['Psychische Gesundheit institutionell fördern', '#nutzungsversprechen/c/institutionen']] }
+    ];
+    menuGroups.forEach(group => {
+      const section = element('section');
+      section.append(element('h2', group.title));
+      group.links.forEach(([label, href]) => section.append(element('a', label, { href })));
+      menuNav.append(section);
+    });
+    menu.append(menuNav);
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+    siteHeader.append(brand, menu);
+    const hero = element('section', undefined, { class: 'website-hero', 'aria-labelledby': 'website-hero-title' });
+    const image = element('img', undefined, { src: './public/images/gespraech-suchen.png', alt: 'Kampagnenmotiv: Suche das Gespräch', class: 'website-hero-image', width: '340', height: '340' });
+    const heroText = element('div');
+    const promise = steps.find(item => item.type === 'promises').variants[0];
+    heroText.append(element('h2', promise.title, { id: 'website-hero-title' }), element('p', promise.subtitle), element('a', 'Zum Selbstcheck →', { href: '#einstieg', class: 'website-cta' }));
+    hero.append(image, heroText);
+    const situations = element('section', undefined, { class: 'website-situations', 'aria-labelledby': 'website-situations-title' });
+    situations.append(element('h2', 'Was möchtest du für die psychische Gesundheit tun?', { id: 'website-situations-title' }));
+    const cards = element('div', undefined, { class: 'website-card-grid' });
+    steps.find(item => item.type === 'entry').variants[2].cards.forEach((card, index) => {
+      const link = element('a', undefined, { href: `#nutzungsversprechen/c/${card.id}`, class: `website-topic qa-color-${index % 6}` });
+      link.append(element('h3', card.title), element('span', '↗', { 'aria-hidden': 'true' }));
+      cards.append(link);
+    });
+    situations.append(cards);
+    const footer = element('footer', undefined, { class: 'website-footer' });
+    footer.append(element('p', 'Wie geht’s dir? · Psychische Gesundheit stärken'), element('a', 'Fragen und Antworten entdecken →', { href: '#tree-testing' }));
+    page.append(siteHeader, hero, situations, footer);
+    content.append(page);
+  }
+
   if (step.type === 'choice') {
     const fieldset = element('fieldset');
     fieldset.append(element('legend', 'Bitte eine Option auswählen'));
@@ -319,7 +366,7 @@ function render() {
     checkAnswers.length = 0;
     route(steps[0].id);
   }));
-  if (!['promises', 'entry', 'selfcheck', 'qa'].includes(step.type)) content.append(navigation);
+  if (!['promises', 'entry', 'selfcheck', 'qa', 'website'].includes(step.type)) content.append(navigation);
   heading.focus();
 }
 

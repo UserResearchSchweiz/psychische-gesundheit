@@ -348,13 +348,7 @@ export const steps = [
 ]
   },
   {
-    id: 'konzept', type: 'choice', title: 'Website',
-    description: 'Platzhalter für einen weiteren Click-Dummy: Welches Element würdest du öffnen?',
-    options: [
-      { id: 'ueberblick', label: 'Überblick ansehen' },
-      { id: 'beispiel', label: 'Beispiel ausprobieren' },
-      { id: 'details', label: 'Mehr erfahren' }
-    ]
+    id: 'konzept', type: 'website', title: 'Website'
   },
   {
     id: 'abschluss', type: 'complete', title: 'Angebote',
