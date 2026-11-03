@@ -393,7 +393,7 @@ function render() {
     });
     siteHeader.append(brand, menu);
     // Website-Unterseiten behalten Schritt 5 und den simulierten Browserrahmen.
-    const subpage = id.split('/')[1];
+    const subpage = id.split('/')[1] || step.defaultPage;
     const topics = steps.find(item => item.type === 'entry').variants[2].cards;
     const topic = topics.find(item => item.id === subpage);
     if (subpage) {

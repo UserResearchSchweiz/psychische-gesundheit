@@ -351,8 +351,6 @@ export const steps = [
     id: 'konzept', type: 'website', title: 'Website'
   },
   {
-    id: 'abschluss', type: 'complete', title: 'Angebote',
-    description: 'Du hast das Ende des Beispiel-Prototyps erreicht.',
-    body: 'Hier kann später der Abschluss der Research-Session stehen.'
+    id: 'abschluss', type: 'website', title: 'Angebote', defaultPage: 'angebote'
   }
 ];
