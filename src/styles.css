@@ -393,9 +393,9 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 @media (max-width: 560px) { .offers-main-filters, .offers-extra { grid-template-columns: 1fr; } .offers-result { align-items: start; flex-direction: column; gap: 12px; } .offers-filters { padding: 18px; } }
 
 .offers-lead { margin-bottom: 22px; }
-.offers-lead span { display: block; font-size: 15px; margin-top: 8px; }
+.offers-lead span { display: inline; font-size: inherit; margin: 0; }
 .offers-lead a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
-.offers-filters { background: #cec7e3; border: 1px solid #b2a7c9; border-radius: 12px; padding: 18px; margin-block: 20px; }
+.offers-filters { background: #cec7e3; border: 0; border-radius: 0; padding: 18px; margin-block: 20px; }
 .offers-main-filters { gap: 12px; margin-bottom: 12px; }
 .offers-filters label { gap: 6px; font-size: 14px; }
 .offers-filters select, .offers-filters input[type=search] { border-color: #a396b8; border-radius: 8px; padding: 10px 12px; background: #f7f5fb; }
