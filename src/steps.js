@@ -256,6 +256,16 @@ export const steps = [
     description: 'Was beschäftigt dich? Entdecke eine Frage und öffne die Antwort.',
     cards: [
     {
+        "category": "Zeit lassen",
+        "question": "Was, wenn die andere Person nicht reden möchte?",
+        "symbol": "↺",
+        "paragraphs": [
+            "Respektiere das und dränge nicht weiter.",
+            "Vielleicht passt ein anderer Zeitpunkt besser. Du kannst signalisieren, dass du auch später noch für ein Gespräch da bist.",
+            "Bleib auch auf andere Weise in Kontakt, wenn es für euch passt. Ein gemeinsamer Spaziergang oder eine kurze Nachricht kann weniger Druck machen."
+        ]
+    },
+    {
         "category": "Kleine Schritte",
         "question": "Was kann ich heute für meine Psyche tun?",
         "symbol": "✳",
@@ -266,23 +276,23 @@ export const steps = [
         ]
     },
     {
-        "category": "Verbindung",
-        "question": "Wie bringe ich mehr Nähe in meinen Alltag?",
+        "category": "Bei mir ankommen",
+        "question": "Wie spüre ich mich wieder mehr im Alltag?",
         "symbol": "↗",
         "paragraphs": [
-            "Melde dich bei jemandem, mit dem du gern Zeit verbringst.",
-            "Schlag ein Treffen vor oder frag nach, wie es der Person geht. Auch ein kurzer Austausch kann Verbindung schaffen.",
-            "Es braucht nicht immer ein langes Gespräch. Eine kurze Nachfrage oder ein gemeinsam verbrachter Moment kann ein Anfang sein."
+            "Unterbrich für einen Moment, was du gerade tust. Frag dich: Wie geht es mir heute? Was beschäftigt mich, und was würde mir guttun?",
+            "Eine kurze Runde draussen oder etwas Zeit mit einer Beschäftigung, die dir Freude macht, kann Raum dafür schaffen. Lass das Handy dabei ruhig einmal beiseite.",
+            "Du musst nicht sofort eine Antwort haben. Vielleicht hilft es dir, deine Gedanken aufzuschreiben oder jemandem zu erzählen, was dich gerade bewegt."
         ]
     },
     {
-        "category": "Neugier",
-        "question": "Muss ich gleich ein neues Hobby anfangen?",
+        "category": "Abschalten",
+        "question": "Wie finde ich im Alltag Momente zum Abschalten?",
         "symbol": "✦",
         "paragraphs": [
-            "Es darf kleiner sein: Probier ein unbekanntes Gericht aus oder hör in ein neues Thema hinein.",
-            "Vielleicht gibt es auch etwas, das dir früher Freude gemacht hat und das du wieder aufnehmen möchtest.",
-            "Du musst darin nicht gut sein. Es geht darum, neugierig zu bleiben und etwas zu entdecken, das dir Freude macht."
+            "Schaffe dir eine kleine Pause, in der du gerade nichts erledigen musst. Vielleicht gehst du kurz nach draussen oder legst das Handy für eine Weile weg.",
+            "Überlege, was dir Freude macht: etwas kochen, Musik hören oder eine frühere Lieblingsbeschäftigung wieder aufnehmen. Es muss nichts Grosses sein.",
+            "Probier aus, was zu deinem Tag passt. Eine Pause darf einfach eine Pause sein – ohne ein weiteres Ziel erreichen zu müssen."
         ]
     },
     {
@@ -316,16 +326,6 @@ export const steps = [
         ]
     },
     {
-        "category": "Zeit lassen",
-        "question": "Was, wenn die andere Person nicht reden möchte?",
-        "symbol": "↺",
-        "paragraphs": [
-            "Respektiere das und dränge nicht weiter.",
-            "Vielleicht passt ein anderer Zeitpunkt besser. Du kannst signalisieren, dass du auch später noch für ein Gespräch da bist.",
-            "Bleib auch auf andere Weise in Kontakt, wenn es für euch passt. Ein gemeinsamer Spaziergang oder eine kurze Nachricht kann weniger Druck machen."
-        ]
-    },
-    {
         "category": "Eigene Grenzen",
         "question": "Wie bleibe ich für andere da, ohne mich zu überfordern?",
         "symbol": "∿",
@@ -337,12 +337,12 @@ export const steps = [
     },
     {
         "category": "Unterstützung",
-        "question": "Darf ich um Hilfe bitten, bevor alles zu viel wird?",
+        "question": "Wie hole ich Hilfe, bevor es mir zu viel wird?",
         "symbol": "◇",
         "paragraphs": [
-            "Überlege, wobei du Entlastung gebrauchen könntest, und sprich jemanden gezielt darauf an.",
-            "Unterstützung anzunehmen gehört ebenfalls dazu, für die eigene Psyche zu sorgen.",
-            "Du kannst mit einer vertrauten Person beginnen oder dich über Beratung informieren. Du musst nicht schon genau wissen, wie die Lösung aussehen soll."
+            "Überlege, wobei du gerade Entlastung brauchst. Vielleicht ist es eine konkrete Aufgabe oder der Wunsch, mit jemandem in Ruhe zu sprechen.",
+            "Sprich eine vertraute Person möglichst konkret an: Erzähl, was dich beschäftigt und welche Unterstützung du dir wünschen würdest. Du musst noch keine fertige Lösung kennen.",
+            "Du kannst dich auch über Beratungsangebote informieren. Hilfe zu suchen ist ebenfalls eine Möglichkeit, für dich und deine psychische Gesundheit zu sorgen."
         ]
     }
 ]
