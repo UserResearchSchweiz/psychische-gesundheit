@@ -391,7 +391,7 @@ function render() {
       const colorClass = `qa-color-${Math.max(0, topics.indexOf(topic)) % 6}`;
       siteHeader.classList.add(colorClass, 'website-subpage-header');
       const sub = element('section', undefined, { class: `website-subpage ${colorClass}` });
-      sub.append(element('a', '← Zurück zur Startseite', { href: '#konzept', class: 'website-back' }));
+      sub.append(element('a', 'Zurück', { href: '#konzept', class: 'website-back' }));
       const subTitle = subpage === 'selbstcheck' ? 'Selbstcheck' : subpage === 'ki-coach' ? 'Chatte mit KI-Coach' : subpage === 'angebote' ? 'Adressen und Angebote' : topic?.title || 'Seite nicht gefunden';
       const title = element('h2', subTitle, { tabindex: '-1' });
       sub.append(title);

@@ -334,3 +334,10 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-subpage .selfcheck { padding-top: 0; }
 
 .website-header.website-subpage-header { background: var(--qa-color); }
+
+.website-subpage .check-options label { border-color: #9b7900; }
+.website-subpage .check-options input { accent-color: #806300; }
+.website-subpage .selfcheck progress { appearance: none; border: 1px solid #9b7900; border-radius: 4px; overflow: hidden; background: #ead078; color: #806300; }
+.website-subpage .selfcheck progress::-webkit-progress-bar { background: #ead078; }
+.website-subpage .selfcheck progress::-webkit-progress-value { background: #806300; }
+.website-subpage .selfcheck progress::-moz-progress-bar { background: #806300; }
