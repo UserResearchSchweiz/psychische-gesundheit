@@ -389,7 +389,8 @@ function render() {
     const topic = topics.find(item => item.id === subpage);
     if (subpage) {
       if (subpage === 'ki-coach') page.classList.add('website-coach-page');
-      const colorClass = `qa-color-${Math.max(0, topics.indexOf(topic)) % 6}`;
+      const colorIndex = subpage === 'angebote' ? 3 : Math.max(0, topics.indexOf(topic)) % 6;
+      const colorClass = `qa-color-${colorIndex}`;
       siteHeader.classList.add(colorClass, 'website-subpage-header');
       const sub = element('section', undefined, { class: `website-subpage ${colorClass}` });
       sub.append(element('a', 'Zurück', { href: '#konzept', class: 'website-back' }));
