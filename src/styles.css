@@ -285,3 +285,5 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-menu-item p { margin: 0; font-size: 14px; line-height: 1.4; color: #625b65; }
 .website-menu-panel .website-menu-item > .website-menu-sublink { font-size: 14px; font-weight: 400; text-decoration: underline; margin-top: 8px; }
 .website-menu-panel > section > h2 { color: #625b65; font-weight: 300; font-size: 23px; padding-bottom: 8px; border-bottom: 1px solid #d7d1c8; }
+
+.website-menu-panel { background: #fff; }
