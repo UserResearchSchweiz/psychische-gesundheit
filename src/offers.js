@@ -31,12 +31,10 @@ export function renderOffers(host) {
     return node;
   }
   const state = { query: '', canton: '', type: '', group: '', national: true, emergency: false };
-  const intro = el('p', 'Du musst noch nicht genau wissen, welche Hilfe passt. Suche nach einem Stichwort oder grenze die Angebote ein.');
-  const urgent = el('details', undefined, { class: 'offers-urgent' });
-  urgent.append(el('summary', 'Ich brauche sofort Hilfe'));
-  const urgentText = el('p', 'Bei unmittelbarer Gefahr oder einem medizinischen Notfall wähle die Sanität: ');
-  urgentText.append(el('a', '144 anrufen', { href: 'tel:144' }));
-  urgent.append(urgentText);
+  const intro = el('p', 'Du musst noch nicht genau wissen, welche Hilfe passt. Suche nach einem Stichwort oder grenze die Angebote ein. ', { class: 'offers-lead' });
+  const emergency = el('span', 'Bei unmittelbarer Gefahr oder einem medizinischen Notfall wähle die Sanität: ');
+  emergency.append(el('a', '144', { href: 'tel:144' }));
+  intro.append(emergency);
   const form = el('form', undefined, { class: 'offers-filters', role: 'search', 'aria-label': 'Unterstützungsangebote filtern' });
   form.addEventListener('submit', event => event.preventDefault());
   const mainFilters = el('div', undefined, { class: 'offers-main-filters' });
@@ -75,7 +73,9 @@ export function renderOffers(host) {
     Object.assign(state, { query: '', canton: '', type: '', group: '', national: true, emergency: false });
     update();
   });
-  form.append(mainFilters, national, more, reset);
+  const tools = el('div', undefined, { class: 'offers-filter-tools' });
+  tools.append(national, reset);
+  form.append(mainFilters, tools, more);
   const count = el('p', '', { role: 'status', class: 'offers-count' });
   const results = el('div', undefined, { class: 'offers-results' });
   function update() {
@@ -92,6 +92,6 @@ export function renderOffers(host) {
       results.append(row);
     });
   }
-  host.append(intro, urgent, form, count, results, el('p', 'Prototyp mit einer Auswahl aus wie-gehts-dir.ch. Keine vollständige Liste. Kontakt, Erreichbarkeit und Bedingungen bitte direkt beim Anbieter prüfen. Deine Suche wird nicht gespeichert oder übermittelt.', { class: 'offers-note' }));
+  host.append(intro, form, count, results, el('p', 'Prototyp mit einer Auswahl aus wie-gehts-dir.ch. Keine vollständige Liste. Kontakt, Erreichbarkeit und Bedingungen bitte direkt beim Anbieter prüfen. Deine Suche wird nicht gespeichert oder übermittelt.', { class: 'offers-note' }));
   update();
 }
