@@ -320,3 +320,5 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 @media (max-width: 600px) { .website-offers, .website-news-grid { grid-template-columns: 1fr; } .website-offers { gap: 24px; } .website-offers img { max-width: 220px; margin-inline: auto; } }
 
 .website-hero-actions > a.website-cta { border: 1px solid #9b7900; }
+
+.website-news-card img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }

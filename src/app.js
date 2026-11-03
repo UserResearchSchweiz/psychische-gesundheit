@@ -409,8 +409,8 @@ function render() {
     newsHeader.append(element('h2', 'Aktuelles', { id: 'website-news-title' }), element('a', 'Alle Beiträge →', { href: 'https://www.wie-gehts-dir.ch/aktuelles', target: '_blank', rel: 'noopener noreferrer' }));
     const newsGrid = element('div', undefined, { class: 'website-news-grid' });
     [
-      { tag: 'Kantonale Aktionen', title: 'Aktionstage für psychische Gesundheit 2026', text: 'Einblicke in die kantonalen Aktionen rund um den Tag der psychischen Gesundheit.', href: 'https://www.wie-gehts-dir.ch/aktuelles/kantonale-aktionstage-2026', image: './public/images/sujet-bewegung.png' },
-      { tag: 'Pro Mente Sana', title: 'Psychische Gesundheit kennenlernen', text: 'Mehr über den Tag der offenen Tür und die Arbeit von Pro Mente Sana erfahren.', href: 'https://www.wie-gehts-dir.ch/aktuelles/tag-der-psychischen-gesundheit-lernen-sie-pro-mente-sana-kennen', image: './public/images/sujet-gespraech.png' }
+      { tag: 'Kantonale Aktionen', title: 'Aktionstage für psychische Gesundheit 2026', text: 'Einblicke in die kantonalen Aktionen rund um den Tag der psychischen Gesundheit.', href: 'https://www.wie-gehts-dir.ch/aktuelles/kantonale-aktionstage-2026', image: './public/images/aktuelles-aktionstage.jpg' },
+      { tag: 'Pro Mente Sana', title: 'Psychische Gesundheit kennenlernen', text: 'Mehr über den Tag der offenen Tür und die Arbeit von Pro Mente Sana erfahren.', href: 'https://www.wie-gehts-dir.ch/aktuelles/tag-der-psychischen-gesundheit-lernen-sie-pro-mente-sana-kennen', image: './public/images/aktuelles-pro-mente-sana.jpg' }
     ].forEach(item => {
       const article = element('article', undefined, { class: 'website-news-card' });
       const link = element('a', undefined, { href: item.href, target: '_blank', rel: 'noopener noreferrer' });
