@@ -332,3 +332,5 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-related { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .website-related a { color: inherit; padding: 12px 16px; background: #fff; border: 1px solid #c8c3c9; border-radius: 8px; text-decoration: none; }
 .website-subpage .selfcheck { padding-top: 0; }
+
+.website-header.website-subpage-header { background: var(--qa-color); }
