@@ -281,7 +281,8 @@ function render() {
     const menuGroups = [
       { title: 'Für mich', links: [
         ['Meine Psyche stärken', '#nutzungsversprechen/c/gesund', '6 Impulse · Tipps für den Alltag · Wie-geht’s-dir-App'],
-        ['Verstehen, wie es mir geht', '#nutzungsversprechen/c/verstehen', 'Gefühle und Belastungen · Emotionen ABC', [['Selbstcheck starten', '#einstieg']]],
+        ['Verstehen, wie es mir geht', '#nutzungsversprechen/c/verstehen', 'Gefühle und Belastungen · Emotionen ABC'],
+        ['Selbstcheck', '#einstieg'],
         ['Unterstützung finden', '#nutzungsversprechen/c/hilfe', 'Adressen und Angebote · Orientierung für nächste Schritte']
       ] },
       { title: 'Für jemanden', links: [
@@ -293,15 +294,26 @@ function render() {
         ['Psychische Gesundheit fördern', '#nutzungsversprechen/c/institutionen', 'Schule · Jugendarbeit · Arbeitswelt · Gemeinden'],
         ['Material finden und einsetzen', '#nutzungsversprechen/c/institutionen', 'Toolkits für Schulen und Arbeitgebende · Unterrichtsmaterial · Broschüren und Kampagnenmaterial · Impulse in vielen Sprachen'],
         ['Angebote und Fachinputs finden', '#abschluss', 'Schulungen · Beratung · Unterstützungsangebote']
+      ] },
+      { title: 'Mehr zur Kampagne', links: [
+        ['Warum diese Kampagne', 'https://www.wie-gehts-dir.ch/warum-diese-kampagne'],
+        ['Trägerschaft', 'https://www.wie-gehts-dir.ch/traegerschaft'],
+        ['Aktuelles', 'https://www.wie-gehts-dir.ch/aktuelles'],
+        ['Kontakt', 'https://www.wie-gehts-dir.ch/kontakt'],
+        ['Newsletter', 'https://www.wie-gehts-dir.ch/newsletter']
       ] }
     ];
     menuGroups.forEach(group => {
       const section = element('section');
       section.append(element('h2', group.title));
-      group.links.forEach(([label, href, description, sublinks = []]) => {
+      group.links.forEach(([label, href]) => {
         const item = element('div', undefined, { class: 'website-menu-item' });
-        item.append(element('a', label, { href }), element('p', description));
-        sublinks.forEach(([text, target]) => item.append(element('a', text, { href: target, class: 'website-menu-sublink' })));
+        const link = element('a', label, { href });
+        if (href.startsWith('https://')) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+        }
+        item.append(link);
         section.append(item);
       });
       menuNav.append(section);
