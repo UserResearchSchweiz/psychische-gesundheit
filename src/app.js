@@ -406,9 +406,7 @@ function render() {
         [
           ['coach', 'Hallo! Was beschäftigt dich gerade? Wir können gemeinsam einen kleinen nächsten Schritt für deinen Alltag überlegen.'],
           ['user', 'Mein Alltag ist gerade ziemlich voll. Ich möchte zwischendurch besser abschalten.'],
-          ['coach', 'Was hat dir bisher geholfen, eine Pause zu finden – zum Beispiel kurz nach draussen gehen oder jemandem erzählen, was dich beschäftigt?'],
-          ['user', 'Ein kurzer Spaziergang tut mir meistens gut.'],
-          ['coach', 'Vielleicht passt heute eine kleine Runde ohne Handy in deinen Tag. Wann wäre dafür ein guter Moment?']
+          ['coach', 'Was hat dir bisher geholfen, eine Pause zu finden – zum Beispiel kurz nach draussen gehen oder jemandem erzählen, was dich beschäftigt?']
         ].forEach(([role, text]) => {
           const message = element('li', undefined, { class: `coach-message coach-message-${role}` });
           message.append(element('span', role === 'coach' ? 'KI-Coach' : 'Du', { class: 'coach-message-label' }), element('p', text));
