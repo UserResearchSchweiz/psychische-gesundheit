@@ -222,17 +222,25 @@ function render() {
     heading.classList.remove('visually-hidden');
     heading.textContent = 'Eine Frage. Ein neuer Impuls.';
     const grid = element('div', undefined, { class: 'qa-grid' });
-    const overlay = element('dialog', undefined, { class: 'qa-overlay', 'aria-labelledby': 'qa-overlay-title' });
-    const close = button('Schliessen ×', () => overlay.close());
+    const layer = element('div', undefined, { class: 'qa-overlay-layer', hidden: '' });
+    const overlay = element('dialog', undefined, { class: 'qa-overlay', 'aria-labelledby': 'qa-overlay-title', 'aria-modal': 'true' });
+    let opener;
+    function closeOverlay() {
+      overlay.close();
+      layer.hidden = true;
+      [...content.children].forEach(node => { if (node !== layer) node.inert = false; });
+      opener?.focus();
+    }
+    const close = button('Schliessen ×', closeOverlay);
     close.className = 'qa-close';
     const body = element('article', undefined, { class: 'qa-overlay-body' });
     overlay.append(close, body);
-    overlay.addEventListener('click', event => {
-      if (event.target !== overlay) return;
-      const rect = overlay.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) overlay.close();
+    layer.append(overlay);
+    layer.addEventListener('click', event => { if (event.target === layer) closeOverlay(); });
+    overlay.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); closeOverlay(); }
+      if (event.key === 'Tab') { event.preventDefault(); close.focus(); }
     });
-    overlay.addEventListener('close', () => document.body.classList.remove('overlay-open'));
     step.cards.forEach((card, index) => {
       const tile = button('', () => {
         overlay.className = `qa-overlay qa-color-${index % 6}`;
@@ -242,8 +250,11 @@ function render() {
           element('h2', card.question, { id: 'qa-overlay-title' }),
           ...card.paragraphs.map(text => element('p', text))
         );
-        overlay.showModal();
-        document.body.classList.add('overlay-open');
+        opener = tile;
+        layer.hidden = false;
+        [...content.children].forEach(node => { if (node !== layer) node.inert = true; });
+        overlay.show();
+        close.focus({ preventScroll: true });
       });
       tile.className = `qa-card qa-color-${index % 6}`;
       tile.setAttribute('aria-haspopup', 'dialog');
@@ -254,7 +265,7 @@ function render() {
       );
       grid.append(tile);
     });
-    content.append(overlay);
+    content.append(layer);
     content.append(grid);
   }
 

@@ -228,3 +228,8 @@ body.overlay-open { overflow: hidden; }
 .qa-overlay-body .qa-symbol { display: block; }
 .qa-overlay-body h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; margin: 20px 0 28px; }
 .qa-overlay-body > p:not(.qa-category) { font-size: 19px; line-height: 1.55; margin-block: 18px; }
+
+/* Overlay bleibt innerhalb des simulierten Browserinhalts. */
+.qa-overlay-layer { position: absolute; inset: 38px 0 0; z-index: 5; background: rgb(40 32 40 / 42%); border-radius: 0 0 8px 8px; padding: 28px 16px; }
+.qa-overlay-layer[hidden] { display: none; }
+.qa-overlay-layer .qa-overlay { position: sticky; top: 24px; margin: 0 auto; width: min(680px, 100%); max-height: calc(100svh - 80px); overflow-y: auto; }
