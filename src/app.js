@@ -279,15 +279,31 @@ function render() {
     menu.append(element('summary', 'Menü ☰'));
     const menuNav = element('nav', undefined, { 'aria-label': 'Website-Navigation', class: 'website-menu-panel' });
     const menuGroups = [
-      { title: 'Psyche stärken', links: [['Selbstcheck', '#einstieg'], ['Tipps und Impulse für den Alltag', '#nutzungsversprechen/c/gesund'], ['Gefühle und Belastungen verstehen', '#nutzungsversprechen/c/verstehen']] },
-      { title: 'Darüber reden', links: [['Fragen und Antworten', '#tree-testing'], ['Gespräche und Beziehungen', '#nutzungsversprechen/c/gespraeche']] },
-      { title: 'Unterstützung finden', links: [['Hilfe für mich', '#nutzungsversprechen/c/hilfe'], ['Andere begleiten', '#nutzungsversprechen/c/begleiten']] },
-      { title: 'Für Fachpersonen und Gemeinden', links: [['Psychische Gesundheit institutionell fördern', '#nutzungsversprechen/c/institutionen']] }
+      { title: 'Für mich', links: [
+        ['Meine Psyche stärken', '#nutzungsversprechen/c/gesund', '6 Impulse · Tipps für den Alltag · Wie-geht’s-dir-App'],
+        ['Verstehen, wie es mir geht', '#nutzungsversprechen/c/verstehen', 'Gefühle und Belastungen · Emotionen ABC', [['Selbstcheck starten', '#einstieg']]],
+        ['Unterstützung finden', '#nutzungsversprechen/c/hilfe', 'Adressen und Angebote · Orientierung für nächste Schritte']
+      ] },
+      { title: 'Für jemanden', links: [
+        ['Verstehen, was los ist', '#nutzungsversprechen/c/verstehen', 'Veränderungen wahrnehmen · Belastungen verstehen'],
+        ['Ein Gespräch führen', '#nutzungsversprechen/c/gespraeche', 'Gesprächstipps · Gesprächseinstiege · Bänkli für Gespräche'],
+        ['Unterstützen und Grenzen erkennen', '#nutzungsversprechen/c/begleiten', 'Für andere da sein · Eigene Entlastung · Weiterführende Hilfe']
+      ] },
+      { title: 'Für meine Arbeit', links: [
+        ['Psychische Gesundheit fördern', '#nutzungsversprechen/c/institutionen', 'Schule · Jugendarbeit · Arbeitswelt · Gemeinden'],
+        ['Material finden und einsetzen', '#nutzungsversprechen/c/institutionen', 'Toolkits für Schulen und Arbeitgebende · Unterrichtsmaterial · Broschüren und Kampagnenmaterial · Impulse in vielen Sprachen'],
+        ['Angebote und Fachinputs finden', '#abschluss', 'Schulungen · Beratung · Unterstützungsangebote']
+      ] }
     ];
     menuGroups.forEach(group => {
       const section = element('section');
       section.append(element('h2', group.title));
-      group.links.forEach(([label, href]) => section.append(element('a', label, { href })));
+      group.links.forEach(([label, href, description, sublinks = []]) => {
+        const item = element('div', undefined, { class: 'website-menu-item' });
+        item.append(element('a', label, { href }), element('p', description));
+        sublinks.forEach(([text, target]) => item.append(element('a', text, { href: target, class: 'website-menu-sublink' })));
+        section.append(item);
+      });
       menuNav.append(section);
     });
     const menuClose = button('Schliessen ×', () => { menu.open = false; menu.querySelector('summary').focus(); });

@@ -278,3 +278,10 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-menu-shade[hidden] { display: none; }
 .website-menu-open .website-menu > summary { position: relative; z-index: 9; }
 @media (max-width: 560px) { .website-menu-panel { max-height: none; padding: 24px; } .website-logo { width: 160px; max-height: 86px; } }
+
+.website-menu-panel .website-menu-item { margin-block: 16px; }
+.website-menu-panel .website-menu-item > a { font-size: 18px; font-weight: 700; text-decoration: none; margin-bottom: 4px; }
+.website-menu-panel .website-menu-item > a:hover { text-decoration: underline; }
+.website-menu-item p { margin: 0; font-size: 14px; line-height: 1.4; color: #625b65; }
+.website-menu-panel .website-menu-item > .website-menu-sublink { font-size: 14px; font-weight: 400; text-decoration: underline; margin-top: 8px; }
+.website-menu-panel > section > h2 { color: #625b65; font-weight: 300; font-size: 23px; padding-bottom: 8px; border-bottom: 1px solid #d7d1c8; }
