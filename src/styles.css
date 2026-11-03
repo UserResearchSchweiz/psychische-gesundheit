@@ -296,3 +296,25 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-submenu li { margin: 10px 0; }
 .website-submenu li a { font-size: 15px; font-weight: 400; text-decoration: none; }
 .website-submenu li a:hover { text-decoration: underline; }
+
+.website-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.website-coach { display: inline-flex; align-items: center; gap: 10px; background: transparent; border: 1px solid #322a36; }
+.website-coach:hover { background: rgb(255 255 255 / 35%); }
+.website-ai-icon { font-size: 23px; line-height: 1; }
+.website-hero .website-coach-note { margin: 16px 0 0; font-size: 15px; }
+.website-offers { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); align-items: center; gap: 48px; padding: 48px clamp(24px, 5vw, 64px); background: #d9d4ed; }
+.website-offers img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.website-offers h2, .website-news h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.2; margin: 0 0 20px; }
+.website-offers p { font-size: 20px; line-height: 1.5; margin: 0 0 24px; }
+.website-news { padding: 48px clamp(24px, 5vw, 64px) 56px; }
+.website-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+.website-section-heading a { color: inherit; }
+.website-news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.website-news-card { background: #f7f5f1; border-radius: 14px; overflow: hidden; }
+.website-news-card a { display: block; height: 100%; padding: 28px; color: inherit; text-decoration: none; }
+.website-news-card a:hover { background: #f2eee6; }
+.website-news-card img { display: block; width: 100%; height: 180px; object-fit: contain; margin-bottom: 24px; }
+.website-news-tag { font-size: 14px; color: #625b65; }
+.website-news-card h3 { font-size: 24px; line-height: 1.2; margin: 12px 0; }
+.website-news-card p { font-size: 17px; line-height: 1.5; margin-bottom: 24px; }
+@media (max-width: 600px) { .website-offers, .website-news-grid { grid-template-columns: 1fr; } .website-offers { gap: 24px; } .website-offers img { max-width: 220px; margin-inline: auto; } }

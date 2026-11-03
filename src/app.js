@@ -382,7 +382,13 @@ function render() {
     const image = element('img', undefined, { src: './public/images/sujet-spiegel.png', alt: 'Herzförmiger Spiegel vor einem roten Stern', class: 'website-hero-image', width: '340', height: '340' });
     const heroText = element('div');
     const promise = steps.find(item => item.type === 'promises').variants[0];
-    heroText.append(element('h2', promise.title, { id: 'website-hero-title' }), element('p', promise.subtitle), element('a', 'Zum Selbstcheck →', { href: '#einstieg', class: 'website-cta' }));
+    const heroActions = element('div', undefined, { class: 'website-hero-actions' });
+    const coachNote = element('p', 'Der KI-Coach ist in diesem Prototyp noch nicht verfügbar.', { class: 'website-coach-note', role: 'status', hidden: '' });
+    const coach = button('', () => { coachNote.hidden = !coachNote.hidden; });
+    coach.className = 'website-cta website-coach';
+    coach.append(element('span', '✦', { 'aria-hidden': 'true', class: 'website-ai-icon' }), document.createTextNode('Chatte mit KI-Coach'));
+    heroActions.append(element('a', 'Zum Selbstcheck →', { href: '#einstieg', class: 'website-cta' }), coach);
+    heroText.append(element('h2', promise.title, { id: 'website-hero-title' }), element('p', promise.subtitle), heroActions, coachNote);
     hero.append(image, heroText);
     const situations = element('section', undefined, { class: 'website-situations', 'aria-labelledby': 'website-situations-title' });
     situations.append(element('h2', 'Was möchtest du für die psychische Gesundheit tun?', { id: 'website-situations-title' }));
@@ -393,9 +399,29 @@ function render() {
       cards.append(link);
     });
     situations.append(cards);
+    const offers = element('section', undefined, { class: 'website-offers', 'aria-labelledby': 'website-offers-title' });
+    offers.append(element('img', undefined, { src: './public/images/sujet-beziehungen.png', alt: 'Zwei Tassen vor einem gelben Herz', loading: 'lazy', width: '280', height: '280' }));
+    const offersText = element('div');
+    offersText.append(element('h2', 'Adressen und Angebote', { id: 'website-offers-title' }), element('p', 'Du möchtest mit jemandem sprechen oder suchst Unterstützung? Entdecke passende Anlaufstellen und Angebote – für dich oder für jemanden in deinem Umfeld.'), element('a', 'Unterstützung finden →', { href: '#nutzungsversprechen/c/hilfe', class: 'website-cta' }));
+    offers.append(offersText);
+    const news = element('section', undefined, { class: 'website-news', 'aria-labelledby': 'website-news-title' });
+    const newsHeader = element('div', undefined, { class: 'website-section-heading' });
+    newsHeader.append(element('h2', 'Aktuelles', { id: 'website-news-title' }), element('a', 'Alle Beiträge →', { href: 'https://www.wie-gehts-dir.ch/aktuelles', target: '_blank', rel: 'noopener noreferrer' }));
+    const newsGrid = element('div', undefined, { class: 'website-news-grid' });
+    [
+      { tag: 'Kantonale Aktionen', title: 'Aktionstage für psychische Gesundheit 2026', text: 'Einblicke in die kantonalen Aktionen rund um den Tag der psychischen Gesundheit.', href: 'https://www.wie-gehts-dir.ch/aktuelles/kantonale-aktionstage-2026', image: './public/images/sujet-bewegung.png' },
+      { tag: 'Pro Mente Sana', title: 'Psychische Gesundheit kennenlernen', text: 'Mehr über den Tag der offenen Tür und die Arbeit von Pro Mente Sana erfahren.', href: 'https://www.wie-gehts-dir.ch/aktuelles/tag-der-psychischen-gesundheit-lernen-sie-pro-mente-sana-kennen', image: './public/images/sujet-gespraech.png' }
+    ].forEach(item => {
+      const article = element('article', undefined, { class: 'website-news-card' });
+      const link = element('a', undefined, { href: item.href, target: '_blank', rel: 'noopener noreferrer' });
+      link.append(element('img', undefined, { src: item.image, alt: '', loading: 'lazy', width: '180', height: '180' }), element('span', item.tag, { class: 'website-news-tag' }), element('h3', item.title), element('p', item.text), element('span', 'Mehr erfahren →'));
+      article.append(link);
+      newsGrid.append(article);
+    });
+    news.append(newsHeader, newsGrid);
     const footer = element('footer', undefined, { class: 'website-footer' });
     footer.append(element('p', 'Wie geht’s dir? · Psychische Gesundheit stärken'), element('a', 'Fragen und Antworten entdecken →', { href: '#tree-testing' }));
-    page.append(siteHeader, hero, situations, footer, shade);
+    page.append(siteHeader, hero, situations, offers, news, footer, shade);
     content.append(page);
   }
 
