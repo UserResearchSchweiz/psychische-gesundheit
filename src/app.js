@@ -1,4 +1,5 @@
 import { steps } from './steps.js';
+import { renderOffers } from './offers.js';
 import { getCheckResult } from './check-result.js';
 
 // Flüchtiger Zustand: keine Cookies, kein Local Storage, keine Übermittlung.
@@ -400,6 +401,8 @@ function render() {
       document.title = `${subTitle} – Website-Prototyp`;
       if (subpage === 'selbstcheck') {
         renderSelfcheck(steps.find(item => item.type === 'selfcheck'), sub);
+      } else if (subpage === 'angebote') {
+        renderOffers(sub);
       } else if (subpage === 'ki-coach') {
         const chat = element('section', undefined, { class: 'coach-chat', 'aria-label': 'Beispielgespräch mit KI-Coach' });
         const chatHeader = element('div', undefined, { class: 'coach-chat-header' });
