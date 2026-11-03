@@ -417,3 +417,10 @@ a[aria-disabled="true"] { cursor: default; }
 .website-home > .website-offers,
 .website-home > .website-news { padding-block: clamp(60px, 6vw, 88px); }
 .website-footer { background: #322a36; color: #fff; padding-block: 40px; }
+
+@media (min-width: 801px) {
+  .website-hero { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 48px; }
+}
+@media (min-width: 561px) and (max-width: 800px) {
+  .website-hero { grid-template-columns: minmax(0, 290px) minmax(0, 1fr); }
+}
