@@ -411,3 +411,9 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 @media (max-width: 560px) { .offers-main-filters { grid-template-columns: 1fr; } }
 
 a[aria-disabled="true"] { cursor: default; }
+
+.website-home > .website-hero,
+.website-home > .website-situations,
+.website-home > .website-offers,
+.website-home > .website-news { padding-block: clamp(60px, 6vw, 88px); }
+.website-footer { background: #322a36; color: #fff; padding-block: 40px; }

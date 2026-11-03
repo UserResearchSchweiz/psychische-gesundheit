@@ -471,8 +471,8 @@ function render() {
     situations.append(element('h2', 'Was möchtest du für die psychische Gesundheit tun?', { id: 'website-situations-title' }));
     const cards = element('div', undefined, { class: 'website-card-grid' });
     steps.find(item => item.type === 'entry').variants[2].cards.forEach((card, index) => {
-      const link = element('a', undefined, { href: `#konzept/${card.id}`, class: `website-topic qa-color-${index % 6}` });
-      link.append(element('h3', card.title), element('span', '↗', { 'aria-hidden': 'true' }));
+      const link = element('a', undefined, { href: `#konzept/${card.id === 'hilfe' ? 'angebote' : card.id}`, class: `website-topic qa-color-${index % 6}` });
+      link.append(element('h3', card.id === 'hilfe' ? 'Ich suche Hilfe und Unterstützung in meiner Gegend' : card.title), element('span', '↗', { 'aria-hidden': 'true' }));
       cards.append(link);
     });
     situations.append(cards);
