@@ -217,3 +217,14 @@ main.promises-page { padding-top: calc(clamp(32px, 8vw, 112px) + 14px); }
 .qa-answer { margin: 0 22px 24px; border-top: 1px solid rgb(50 42 54 / 18%); padding-top: 18px; font-size: 17px; line-height: 1.5; }
 @media (max-width: 900px) { .qa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .qa-grid { grid-template-columns: 1fr; } .qa-card summary { min-height: 220px; } }
+
+button.qa-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 258px; padding: 22px; text-align: left; font: inherit; background: var(--qa-color); color: #322a36; }
+button.qa-card:hover { background: var(--qa-color); border-color: #837585; transform: translateY(-3px); }
+button.qa-card .qa-question { padding-bottom: 0; }
+body.overlay-open { overflow: hidden; }
+.qa-overlay { width: min(680px, calc(100% - 32px)); max-height: calc(100svh - 48px); padding: 30px clamp(24px, 5vw, 52px) 44px; border: 0; border-radius: 22px; background: var(--qa-color); color: #322a36; box-shadow: 0 24px 100px rgb(0 0 0 / 25%); }
+.qa-overlay::backdrop { background: rgb(40 32 40 / 48%); }
+.qa-close { display: block; margin: 0 0 24px auto; border: 0; background: rgb(255 255 255 / 55%); font-size: 15px; }
+.qa-overlay-body .qa-symbol { display: block; }
+.qa-overlay-body h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; margin: 20px 0 28px; }
+.qa-overlay-body > p:not(.qa-category) { font-size: 19px; line-height: 1.55; margin-block: 18px; }

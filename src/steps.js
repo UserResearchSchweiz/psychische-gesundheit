@@ -258,56 +258,92 @@ export const steps = [
     {
         "category": "Kleine Schritte",
         "question": "Was kann ich heute für meine Psyche tun?",
-        "answer": "Such dir etwas Kleines aus: eine Runde draussen gehen, eine nette Nachricht verschicken oder dir einen ruhigen Moment nehmen. Du musst nicht alles auf einmal verändern.",
-        "symbol": "✳"
+        "symbol": "✳",
+        "paragraphs": [
+            "Such dir etwas Kleines aus: eine Runde draussen gehen, eine nette Nachricht verschicken oder dir einen ruhigen Moment nehmen.",
+            "Du musst nicht alles auf einmal verändern.",
+            "Wähle etwas, das heute für dich machbar ist. Vielleicht merkst du danach, was du gern öfter in deinen Alltag einbauen möchtest."
+        ]
     },
     {
         "category": "Verbindung",
         "question": "Wie bringe ich mehr Nähe in meinen Alltag?",
-        "answer": "Melde dich bei jemandem, mit dem du gern Zeit verbringst. Schlag ein Treffen vor oder frag nach, wie es der Person geht. Auch ein kurzer Austausch kann Verbindung schaffen.",
-        "symbol": "↗"
+        "symbol": "↗",
+        "paragraphs": [
+            "Melde dich bei jemandem, mit dem du gern Zeit verbringst.",
+            "Schlag ein Treffen vor oder frag nach, wie es der Person geht. Auch ein kurzer Austausch kann Verbindung schaffen.",
+            "Es braucht nicht immer ein langes Gespräch. Eine kurze Nachfrage oder ein gemeinsam verbrachter Moment kann ein Anfang sein."
+        ]
     },
     {
         "category": "Neugier",
         "question": "Muss ich gleich ein neues Hobby anfangen?",
-        "answer": "Es darf kleiner sein: Probier ein unbekanntes Gericht aus oder hör in ein neues Thema hinein. Vielleicht gibt es auch etwas, das dir früher Freude gemacht hat und das du wieder aufnehmen möchtest.",
-        "symbol": "✦"
+        "symbol": "✦",
+        "paragraphs": [
+            "Es darf kleiner sein: Probier ein unbekanntes Gericht aus oder hör in ein neues Thema hinein.",
+            "Vielleicht gibt es auch etwas, das dir früher Freude gemacht hat und das du wieder aufnehmen möchtest.",
+            "Du musst darin nicht gut sein. Es geht darum, neugierig zu bleiben und etwas zu entdecken, das dir Freude macht."
+        ]
     },
     {
         "category": "Selbstwert",
         "question": "Wie kann ich freundlicher mit mir umgehen?",
-        "answer": "Nimm bewusst wahr, was dir heute gelungen ist, und gönn dir dafür Anerkennung. Das muss keine grosse Leistung sein. Auch kleine Schritte zählen.",
-        "symbol": "○"
+        "symbol": "○",
+        "paragraphs": [
+            "Nimm bewusst wahr, was dir heute gelungen ist, und gönn dir dafür Anerkennung.",
+            "Das muss keine grosse Leistung sein. Auch kleine Schritte zählen.",
+            "Frag dich, wie du mit einer befreundeten Person in derselben Situation sprechen würdest. Vielleicht kannst du dir selbst ähnlich verständnisvoll begegnen."
+        ]
     },
     {
         "category": "Gespräch beginnen",
         "question": "Wie spreche ich jemanden an, um den ich mich sorge?",
-        "answer": "Such einen ungestörten Moment mit ausreichend Zeit. Beschreibe behutsam, welche Veränderung dir aufgefallen ist, und frage, wie es der Person damit geht. Lass ihr Raum zu erzählen.",
-        "symbol": "“"
+        "symbol": "“",
+        "paragraphs": [
+            "Such einen ungestörten Moment mit ausreichend Zeit.",
+            "Beschreibe behutsam, welche Veränderung dir aufgefallen ist, und frage, wie es der Person damit geht. Lass ihr Raum zu erzählen.",
+            "Du brauchst keinen perfekten Einstieg. Zeige dein Interesse und höre erst einmal zu, statt sofort eine Erklärung oder Lösung zu suchen."
+        ]
     },
     {
         "category": "Zuhören",
         "question": "Was, wenn ich keine Lösung habe?",
-        "answer": "Du musst das Problem nicht lösen. Aufmerksam zuhören, nachfragen und Gefühle ernst nehmen ist bereits wertvoll. Verzichte auf vorschnelle Ratschläge oder eigene Diagnosen.",
-        "symbol": "…"
+        "symbol": "…",
+        "paragraphs": [
+            "Du musst das Problem nicht lösen.",
+            "Aufmerksam zuhören, nachfragen und Gefühle ernst nehmen ist bereits wertvoll. Verzichte auf vorschnelle Ratschläge oder eigene Diagnosen.",
+            "Frag lieber nach, was die Person gerade braucht. Manchmal ist es einfach jemand, der da ist und auch eine Gesprächspause aushält."
+        ]
     },
     {
         "category": "Zeit lassen",
         "question": "Was, wenn die andere Person nicht reden möchte?",
-        "answer": "Respektiere das und dränge nicht weiter. Vielleicht passt ein anderer Zeitpunkt besser. Du kannst signalisieren, dass du auch später noch für ein Gespräch da bist.",
-        "symbol": "↺"
+        "symbol": "↺",
+        "paragraphs": [
+            "Respektiere das und dränge nicht weiter.",
+            "Vielleicht passt ein anderer Zeitpunkt besser. Du kannst signalisieren, dass du auch später noch für ein Gespräch da bist.",
+            "Bleib auch auf andere Weise in Kontakt, wenn es für euch passt. Ein gemeinsamer Spaziergang oder eine kurze Nachricht kann weniger Druck machen."
+        ]
     },
     {
         "category": "Eigene Grenzen",
         "question": "Wie bleibe ich für andere da, ohne mich zu überfordern?",
-        "answer": "Achte auf deine eigenen Kräfte. Du darfst eine Pause brauchen und sagen, wenn du nicht weiterweisst. Du musst die Verantwortung nicht allein tragen; auch Angehörige können sich beraten lassen.",
-        "symbol": "∿"
+        "symbol": "∿",
+        "paragraphs": [
+            "Achte auf deine eigenen Kräfte.",
+            "Du darfst eine Pause brauchen und sagen, wenn du nicht weiterweisst. Du musst die Verantwortung nicht allein tragen; auch Angehörige können sich beraten lassen.",
+            "Nimm dir nach einem schwierigen Gespräch Zeit für dich. Du darfst auch Unterstützung suchen, wenn dich die Situation stark beschäftigt."
+        ]
     },
     {
         "category": "Unterstützung",
         "question": "Darf ich um Hilfe bitten, bevor alles zu viel wird?",
-        "answer": "Überlege, wobei du Entlastung gebrauchen könntest, und sprich jemanden gezielt darauf an. Unterstützung anzunehmen gehört ebenfalls dazu, für die eigene Psyche zu sorgen.",
-        "symbol": "+"
+        "symbol": "◇",
+        "paragraphs": [
+            "Überlege, wobei du Entlastung gebrauchen könntest, und sprich jemanden gezielt darauf an.",
+            "Unterstützung anzunehmen gehört ebenfalls dazu, für die eigene Psyche zu sorgen.",
+            "Du kannst mit einer vertrauten Person beginnen oder dich über Beratung informieren. Du musst nicht schon genau wissen, wie die Lösung aussehen soll."
+        ]
     }
 ]
   },

@@ -45,6 +45,7 @@ function render() {
     li.append(link);
     return li;
   }));
+  document.body.classList.remove('overlay-open');
   content.replaceChildren();
   content.classList.remove('compact-entry', 'uniform-entry', 'start-page', 'promises-page', 'qa-page');
   const browserBar = element('div', undefined, { class: 'browser-bar', 'aria-hidden': 'true' });
@@ -221,18 +222,39 @@ function render() {
     heading.classList.remove('visually-hidden');
     heading.textContent = 'Eine Frage. Ein neuer Impuls.';
     const grid = element('div', undefined, { class: 'qa-grid' });
+    const overlay = element('dialog', undefined, { class: 'qa-overlay', 'aria-labelledby': 'qa-overlay-title' });
+    const close = button('Schliessen ×', () => overlay.close());
+    close.className = 'qa-close';
+    const body = element('article', undefined, { class: 'qa-overlay-body' });
+    overlay.append(close, body);
+    overlay.addEventListener('click', event => {
+      if (event.target !== overlay) return;
+      const rect = overlay.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) overlay.close();
+    });
+    overlay.addEventListener('close', () => document.body.classList.remove('overlay-open'));
     step.cards.forEach((card, index) => {
-      const tile = element('details', undefined, { class: `qa-card qa-color-${index % 6}` });
-      const summary = element('summary');
-      summary.append(
+      const tile = button('', () => {
+        overlay.className = `qa-overlay qa-color-${index % 6}`;
+        body.replaceChildren(
+          element('p', card.category, { class: 'qa-category' }),
+          element('span', card.symbol, { class: 'qa-symbol', 'aria-hidden': 'true' }),
+          element('h2', card.question, { id: 'qa-overlay-title' }),
+          ...card.paragraphs.map(text => element('p', text))
+        );
+        overlay.showModal();
+        document.body.classList.add('overlay-open');
+      });
+      tile.className = `qa-card qa-color-${index % 6}`;
+      tile.setAttribute('aria-haspopup', 'dialog');
+      tile.append(
         element('span', card.category, { class: 'qa-category' }),
         element('span', card.symbol, { class: 'qa-symbol', 'aria-hidden': 'true' }),
-        element('span', card.question, { class: 'qa-question' }),
-        element('span', undefined, { class: 'qa-toggle', 'aria-hidden': 'true' })
+        element('span', card.question, { class: 'qa-question' })
       );
-      tile.append(summary, element('p', card.answer, { class: 'qa-answer' }));
       grid.append(tile);
     });
+    content.append(overlay);
     content.append(grid);
   }
 
