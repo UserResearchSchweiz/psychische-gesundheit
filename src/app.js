@@ -303,6 +303,32 @@ function render() {
         ['Newsletter', 'https://www.wie-gehts-dir.ch/newsletter']
       ] }
     ];
+    // Bestehende Angebote bleiben unter der neuen rollenbezogenen Struktur auffindbar.
+    const originalOffers = {
+      'Meine Psyche stärken': [
+        ['Impulse für die Psyche', '/impulse-fuer-die-psyche'],
+        ['Tipps für den Alltag', '/tipps'],
+        ['App', '/wie-gehts-dir-app']
+      ],
+      'Verstehen, wie es mir geht': [['Emotionen ABC', '/emotionen-abc']],
+      'Unterstützung finden': [['Adressen & Angebote', '/adressen-und-angebote/ich-suche-unterstuetzung']],
+      'Verstehen, was los ist': [['Emotionen ABC', '/emotionen-abc']],
+      'Ein Gespräch führen': [
+        ['Gesprächstipps', '/gespraechstipps'],
+        ['Bänkli für Gespräche', '/baenkli']
+      ],
+      'Unterstützen und Grenzen erkennen': [['Adressen & Angebote', '/adressen-und-angebote/ich-suche-unterstuetzung']],
+      'Psychische Gesundheit fördern': [
+        ['Toolkit für die Schule', '/toolkit-fuer-die-schule'],
+        ['Toolkit für Arbeitgebende', '/toolkit-fuer-arbeitgebende']
+      ],
+      'Material finden und einsetzen': [
+        ['Unterrichtsmaterial', '/unterrichtsmaterial'],
+        ['Broschüren & Kampagnenmaterial', '/downloads-broschueren/broschueren'],
+        ['Impulse in vielen Sprachen', '/in-vielen-sprachen']
+      ],
+      'Angebote und Fachinputs finden': [['Adressen & Angebote', '/adressen-und-angebote/ich-suche-unterstuetzung']]
+    };
     menuGroups.forEach(group => {
       const section = element('section');
       section.append(element('h2', group.title));
@@ -313,7 +339,23 @@ function render() {
           link.setAttribute('target', '_blank');
           link.setAttribute('rel', 'noopener noreferrer');
         }
-        item.append(link);
+        const offers = originalOffers[label];
+        if (offers) {
+          const submenu = element('details', undefined, { class: 'website-submenu' });
+          submenu.append(element('summary', label));
+          const list = element('ul');
+          const overview = element('li');
+          link.textContent = 'Überblick';
+          overview.append(link);
+          list.append(overview);
+          offers.forEach(([offer, path]) => {
+            const entry = element('li');
+            entry.append(element('a', offer, { href: `https://www.wie-gehts-dir.ch${path}`, target: '_blank', rel: 'noopener noreferrer' }));
+            list.append(entry);
+          });
+          submenu.append(list);
+          item.append(submenu);
+        } else item.append(link);
         section.append(item);
       });
       menuNav.append(section);

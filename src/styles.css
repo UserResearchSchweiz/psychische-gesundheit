@@ -287,3 +287,12 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-menu-panel > section > h2 { color: #625b65; font-weight: 300; font-size: 23px; padding-bottom: 8px; border-bottom: 1px solid #d7d1c8; }
 
 .website-menu-panel { background: #fff; }
+
+.website-submenu > summary { font-size: 18px; font-weight: 700; padding: 0 24px 0 0; list-style: none; position: relative; }
+.website-submenu > summary::-webkit-details-marker { display: none; }
+.website-submenu > summary::after { content: '⌄'; position: absolute; right: 0; top: 0; }
+.website-submenu[open] > summary::after { content: '⌃'; }
+.website-submenu ul { list-style: none; border-left: 1px solid #ddd; padding-left: 16px; margin: 12px 0 20px; }
+.website-submenu li { margin: 10px 0; }
+.website-submenu li a { font-size: 15px; font-weight: 400; text-decoration: none; }
+.website-submenu li a:hover { text-decoration: underline; }

@@ -48,3 +48,7 @@ Sieben Schritte: fünf an den Originalablauf angelehnte Stimmungsfragen, Alter u
 ## Website-Konzept (Schritt 5)
 
 Startseitenvariante mit Kampagnenlogo und quadratischem Originalmotiv, Versprechen A, lokal verlinktem Selbstcheck und den sechs Themen aus Einstieg C. Die Menüstruktur ist an die Originalwebsite angelehnt und auf die verfügbaren Prototyp-Inhalte angepasst. Original-Assets aus https://www.wie-gehts-dir.ch/assets/images/logos/logo.svg und https://www.wie-gehts-dir.ch/assets/images/contentImages/kampagne_2026/header/desktop/260818_PMS_WGD_W2_Header-Visual_850x850_D3.png. Nutzung als Research-Referenz; keine externen Tracking-Skripte übernommen.
+
+## Abdeckung der bisherigen Navigation
+
+Alle 18 bisherigen Navigationsangebote sind in der Website-Sidebar zugeordnet. «Meine Psyche stärken» enthält Impulse, Alltagstipps und App; «Verstehen, wie es mir geht» das Emotionen ABC; Selbstcheck bleibt eigenständig und lokal. «Unterstützung finden» enthält Adressen & Angebote; «Ein Gespräch führen» Gesprächstipps und Bänkli. Unter «Psychische Gesundheit fördern» liegen beide Toolkits. «Material finden und einsetzen» enthält Unterrichtsmaterial, Broschüren/Kampagnenmaterial und mehrsprachige Impulse. Alle fünf Kampagnenlinks bleiben unter «Mehr zur Kampagne». Unterpunkte öffnen die Originalangebote in einem neuen Tab; «Überblick» führt zur jeweiligen lokalen Prototypseite.
