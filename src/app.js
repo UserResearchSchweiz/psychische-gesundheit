@@ -398,6 +398,28 @@ function render() {
       document.title = `${subTitle} – Website-Prototyp`;
       if (subpage === 'selbstcheck') {
         renderSelfcheck(steps.find(item => item.type === 'selfcheck'), sub);
+      } else if (subpage === 'ki-coach') {
+        const chat = element('section', undefined, { class: 'coach-chat', 'aria-label': 'Beispielgespräch mit KI-Coach' });
+        const chatHeader = element('div', undefined, { class: 'coach-chat-header' });
+        chatHeader.append(element('span', '✦', { class: 'coach-avatar', 'aria-hidden': 'true' }), element('strong', 'KI-Coach'), element('span', 'Demo · Beispielgespräch', { class: 'coach-demo' }));
+        const messages = element('ol', undefined, { class: 'coach-messages' });
+        [
+          ['coach', 'Hallo! Was beschäftigt dich gerade? Wir können gemeinsam einen kleinen nächsten Schritt für deinen Alltag überlegen.'],
+          ['user', 'Mein Alltag ist gerade ziemlich voll. Ich möchte zwischendurch besser abschalten.'],
+          ['coach', 'Was hat dir bisher geholfen, eine Pause zu finden – zum Beispiel kurz nach draussen gehen oder jemandem erzählen, was dich beschäftigt?'],
+          ['user', 'Ein kurzer Spaziergang tut mir meistens gut.'],
+          ['coach', 'Vielleicht passt heute eine kleine Runde ohne Handy in deinen Tag. Wann wäre dafür ein guter Moment?']
+        ].forEach(([role, text]) => {
+          const message = element('li', undefined, { class: `coach-message coach-message-${role}` });
+          message.append(element('span', role === 'coach' ? 'KI-Coach' : 'Du', { class: 'coach-message-label' }), element('p', text));
+          messages.append(message);
+        });
+        const composer = element('div', undefined, { class: 'coach-composer' });
+        const input = element('input', undefined, { type: 'text', placeholder: 'Deine Nachricht …', 'aria-label': 'Nachricht (Demo, ohne Versand)', 'aria-describedby': 'coach-demo-note', autocomplete: 'off' });
+        const send = element('button', '↑', { type: 'button', disabled: '', 'aria-label': 'Senden in dieser Demo nicht verfügbar' });
+        composer.append(input, send);
+        chat.append(chatHeader, messages, composer, element('p', 'Vorgefertigtes Beispiel, keine aktive KI. Deine Eingabe wird nicht gesendet oder gespeichert.', { id: 'coach-demo-note', class: 'coach-demo-note' }));
+        sub.append(chat);
       } else {
         const text = subpage === 'ki-coach'
           ? 'Hier könnte dich ein KI-Coach dabei unterstützen, deine Gedanken zu sortieren und passende Inhalte zu entdecken. Diese Seite zeigt nur das Konzept; es gibt keinen aktiven Chat.'
