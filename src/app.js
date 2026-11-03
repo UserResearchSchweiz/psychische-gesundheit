@@ -165,8 +165,8 @@ function render() {
         const list = element('ul');
         result.bullets.forEach(text => list.append(element('li', text)));
         const ctas = element('div', undefined, { class: 'check-ctas' });
-        result.ctas.forEach(cta => ctas.append(element('a', cta.label, { href: cta.href, target: '_blank', rel: 'noopener noreferrer' })));
-        panel.append(list, ctas, element('p', 'Research-Demo: Diese Handlungsoptionen folgen einer vereinfachten Regel anhand deiner fünf Stimmungsantworten. Sie sind keine Originalauswertung und keine Diagnose. Alter und Geschlecht werden nicht ausgewertet. Deine Angaben bleiben nur bis zum Neuladen im Browser. Die Links öffnen die Originalwebsite ohne deine Antworten.', { class: 'check-note' }));
+        result.ctas.forEach(cta => ctas.append(element('button', cta.label, { type: 'button', 'aria-label': `${cta.label} (Beispiel ohne Funktion)` })));
+        panel.append(list, ctas, element('p', 'Research-Demo: Diese Handlungsoptionen folgen einer vereinfachten Regel anhand deiner fünf Stimmungsantworten. Sie sind keine Originalauswertung und keine Diagnose. Alter und Geschlecht werden nicht ausgewertet. Deine Angaben bleiben nur bis zum Neuladen im Browser. Die Buttons sind Beispiele ohne Verlinkung.', { class: 'check-note' }));
         const actions = element('div', undefined, { class: 'check-actions' });
         actions.append(button('Zurück zu meinen Antworten', () => { checkPage--; drawCheck(true); }), button('Erneut ausfüllen', () => {
           checkAnswers.length = 0; checkPage = 0; drawCheck(true);

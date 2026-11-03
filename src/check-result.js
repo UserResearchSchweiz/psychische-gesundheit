@@ -10,18 +10,18 @@ export function getCheckResult(answers) {
     id: 'support', title: 'Unterstützung kennenlernen',
     text: 'Du hast mehrfach häufige Belastungen oder seltene positive Gefühle angegeben. Entdecke Möglichkeiten, mit jemandem zu sprechen und Unterstützung zu finden.',
     bullets: ['Du kannst dich jemandem anvertrauen.', 'Beratungsangebote helfen dir, mögliche nächste Schritte zu besprechen.'],
-    ctas: [{ label: 'Beratungsangebote finden', href: 'https://www.wie-gehts-dir.ch/adressen-und-angebote/ich-suche-unterstuetzung' }, { label: 'Ein Gespräch vorbereiten', href: 'https://www.wie-gehts-dir.ch/gespraechstipps' }]
+    ctas: [{ label: 'Beratungsangebote finden' }, { label: 'Ein Gespräch vorbereiten' }]
   };
   if (frequentStrain + rarePositive > 0 || [0, 1, 3].some(index => answers[index] === 2)) return {
     id: 'conversation', title: 'Dir und deinen Gefühlen Raum geben',
     text: 'Du hast auch belastende Gefühle angegeben. Vielleicht möchtest du genauer hinschauen oder mit jemandem darüber sprechen.',
     bullets: ['Nimm wahr, was dich im Alltag beschäftigt.', 'Ein Gespräch kann helfen, Gedanken zu ordnen.'],
-    ctas: [{ label: 'Gesprächstipps entdecken', href: 'https://www.wie-gehts-dir.ch/gespraechstipps' }, { label: 'Alltagsimpulse finden', href: 'https://www.wie-gehts-dir.ch/tipps' }]
+    ctas: [{ label: 'Gesprächstipps entdecken' }, { label: 'Alltagsimpulse finden' }]
   };
   return {
     id: 'everyday', title: 'Was dir guttut, weiter pflegen',
     text: 'Du hast eher selten belastende Gefühle angegeben. Entdecke Anregungen, wie du im Alltag für deine Psyche sorgen kannst.',
     bullets: ['Pflege Beziehungen und stärkende Gewohnheiten.', 'Bleib aufmerksam dafür, wie es dir geht.'],
-    ctas: [{ label: 'Impulse für die Psyche entdecken', href: 'https://www.wie-gehts-dir.ch/impulse-fuer-die-psyche' }, { label: 'Tipps für den Alltag ansehen', href: 'https://www.wie-gehts-dir.ch/tipps' }]
+    ctas: [{ label: 'Impulse für die Psyche entdecken' }, { label: 'Tipps für den Alltag ansehen' }]
   };
 }

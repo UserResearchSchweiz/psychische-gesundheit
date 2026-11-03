@@ -189,6 +189,6 @@ main.promises-page { padding-top: calc(clamp(32px, 8vw, 112px) + 14px); }
 
 .check-options { grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); }
 .check-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 28px; }
-.check-ctas a { display: inline-block; background: #292929; color: white; padding: 12px 18px; border-radius: 6px; text-decoration: none; }
-.check-ctas a:hover { background: #444; }
+.check-ctas button { display: inline-block; background: #292929; color: white; padding: 12px 18px; border-radius: 6px; text-decoration: none; }
+.check-ctas button:hover { background: #444; }
 @media (max-width: 480px) { .check-options { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); } }
