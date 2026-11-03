@@ -233,3 +233,5 @@ body.overlay-open { overflow: hidden; }
 .qa-overlay-layer { position: absolute; inset: 38px 0 0; z-index: 5; background: rgb(40 32 40 / 42%); border-radius: 0 0 8px 8px; padding: 28px 16px; }
 .qa-overlay-layer[hidden] { display: none; }
 .qa-overlay-layer .qa-overlay { position: sticky; top: 24px; margin: 0 auto; width: min(680px, 100%); max-height: calc(100svh - 80px); overflow-y: auto; }
+
+.qa-overlay-layer { padding-top: clamp(32px, 8vw, 112px); }
