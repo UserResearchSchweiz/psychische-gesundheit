@@ -318,3 +318,5 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-news-card h3 { font-size: 24px; line-height: 1.2; margin: 12px 0; }
 .website-news-card p { font-size: 17px; line-height: 1.5; margin-bottom: 24px; }
 @media (max-width: 600px) { .website-offers, .website-news-grid { grid-template-columns: 1fr; } .website-offers { gap: 24px; } .website-offers img { max-width: 220px; margin-inline: auto; } }
+
+.website-hero-actions > a.website-cta { border: 1px solid #9b7900; }
