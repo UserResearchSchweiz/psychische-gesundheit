@@ -288,9 +288,9 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 
 .website-menu-panel { background: #fff; }
 
-.website-menu-next { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-size: 18px; font-weight: 700; }
+.website-menu-panel .website-menu-item > .website-menu-next { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-size: 18px; font-weight: 700; }
 .website-menu-next::after { content: '›' / ''; }
-.website-menu-next:hover, .website-menu-level a:hover { text-decoration: underline; }
+.website-menu-panel .website-menu-item > .website-menu-next:hover { background: transparent; text-decoration: underline; }
 .website-menu-back { padding: 6px 10px; }
 .website-menu-level h2 { margin-block: 20px 12px; font-size: 23px; }
 .website-menu-level ul { list-style: none; border-left: 1px solid #ddd; padding-left: 16px; margin: 12px 0 20px; }
