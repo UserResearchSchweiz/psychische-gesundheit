@@ -346,44 +346,62 @@ function render() {
       ],
       'Angebote und Fachinputs finden': [['Adressen & Angebote', '/adressen-und-angebote/ich-suche-unterstuetzung']]
     };
+    const menuOverview = element('div', undefined, { class: 'website-menu-overview' });
+    const menuLevel = element('div', undefined, { class: 'website-menu-level', hidden: '' });
+    function showMenuOverview() {
+      menuLevel.hidden = true;
+      menuOverview.hidden = false;
+    }
     menuGroups.forEach(group => {
       const section = element('section');
       section.append(element('h2', group.title));
       group.links.forEach(([label, href]) => {
         const item = element('div', undefined, { class: 'website-menu-item' });
-        const link = element('a', label, { href });
-        if (href.startsWith('https://')) {
-          link.setAttribute('target', '_blank');
-          link.setAttribute('rel', 'noopener noreferrer');
-        }
         const offers = originalOffers[label];
         if (offers) {
-          const submenu = element('details', undefined, { class: 'website-submenu' });
-          submenu.append(element('summary', label));
-          const list = element('ul');
-          const overview = element('li');
-          link.textContent = 'Überblick';
-          overview.append(link);
-          list.append(overview);
-          offers.forEach(([offer, path]) => {
-            const entry = element('li');
-            entry.append(element('a', offer, { href: `https://www.wie-gehts-dir.ch${path}`, target: '_blank', rel: 'noopener noreferrer' }));
-            list.append(entry);
+          const openLevel = button(label, () => {
+            const back = button('← Zurück', () => {
+              showMenuOverview();
+              openLevel.focus();
+            });
+            back.className = 'website-menu-back';
+            const list = element('ul');
+            const overview = element('li');
+            overview.append(element('a', 'Überblick', { href }));
+            list.append(overview);
+            offers.forEach(([offer, path]) => {
+              const entry = element('li');
+              entry.append(element('a', offer, { href: `https://www.wie-gehts-dir.ch${path}`, target: '_blank', rel: 'noopener noreferrer' }));
+              list.append(entry);
+            });
+            menuLevel.replaceChildren(back, element('h2', label), list);
+            menuOverview.hidden = true;
+            menuLevel.hidden = false;
+            menuNav.scrollTop = 0;
+            back.focus();
           });
-          submenu.append(list);
-          item.append(submenu);
-        } else item.append(link);
+          openLevel.className = 'website-menu-next';
+          item.append(openLevel);
+        } else {
+          const link = element('a', label, { href });
+          if (href.startsWith('https://')) {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+          }
+          item.append(link);
+        }
         section.append(item);
       });
-      menuNav.append(section);
+      menuOverview.append(section);
     });
     const menuClose = button('Schliessen ×', () => { menu.open = false; menu.querySelector('summary').focus(); });
     menuClose.className = 'website-menu-close';
-    menuNav.prepend(menuClose);
+    menuNav.append(menuClose, menuOverview, menuLevel);
     menu.append(menuNav);
     const shade = element('div', undefined, { class: 'website-menu-shade', 'aria-hidden': 'true', hidden: '' });
     shade.addEventListener('click', () => { menu.open = false; menu.querySelector('summary').focus(); });
     menu.addEventListener('toggle', () => {
+      if (!menu.open) showMenuOverview();
       shade.hidden = !menu.open;
       page.classList.toggle('website-menu-open', menu.open);
       brand.inert = menu.open;

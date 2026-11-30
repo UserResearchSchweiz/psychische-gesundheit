@@ -284,18 +284,19 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-menu-panel .website-menu-item > a:hover { text-decoration: underline; }
 .website-menu-item p { margin: 0; font-size: 14px; line-height: 1.4; color: #625b65; }
 .website-menu-panel .website-menu-item > .website-menu-sublink { font-size: 14px; font-weight: 400; text-decoration: underline; margin-top: 8px; }
-.website-menu-panel > section > h2 { color: #625b65; font-weight: 300; font-size: 23px; padding-bottom: 8px; border-bottom: 1px solid #d7d1c8; }
+.website-menu-overview > section > h2 { color: #625b65; font-weight: 300; font-size: 23px; padding-bottom: 8px; border-bottom: 1px solid #d7d1c8; }
 
 .website-menu-panel { background: #fff; }
 
-.website-submenu > summary { font-size: 18px; font-weight: 700; padding: 0 24px 0 0; list-style: none; position: relative; }
-.website-submenu > summary::-webkit-details-marker { display: none; }
-.website-submenu > summary::after { content: '⌄'; position: absolute; right: 0; top: 0; }
-.website-submenu[open] > summary::after { content: '⌃'; }
-.website-submenu ul { list-style: none; border-left: 1px solid #ddd; padding-left: 16px; margin: 12px 0 20px; }
-.website-submenu li { margin: 10px 0; }
-.website-submenu li a { font-size: 15px; font-weight: 400; text-decoration: none; }
-.website-submenu li a:hover { text-decoration: underline; }
+.website-menu-next { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-size: 18px; font-weight: 700; }
+.website-menu-next::after { content: '›' / ''; }
+.website-menu-next:hover, .website-menu-level a:hover { text-decoration: underline; }
+.website-menu-back { padding: 6px 10px; }
+.website-menu-level h2 { margin-block: 20px 12px; font-size: 23px; }
+.website-menu-level ul { list-style: none; border-left: 1px solid #ddd; padding-left: 16px; margin: 12px 0 20px; }
+.website-menu-level li { margin: 10px 0; }
+.website-menu-level li a { font-size: 15px; font-weight: 400; text-decoration: none; }
+.website-menu-level li a:hover { text-decoration: underline; }
 
 .website-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .website-coach { display: inline-flex; align-items: center; gap: 10px; background: transparent; border: 1px solid #322a36; }
