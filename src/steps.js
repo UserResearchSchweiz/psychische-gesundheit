@@ -10,8 +10,10 @@ export const steps = [
     id: 'start', type: 'promises', title: 'Versprechen',
     variants: [
       { title: 'Stärke deine psychische Gesundheit', subtitle: 'Entdecke einfache Tipps, die dir im Alltag guttun.' },
-      { title: 'Pflege für deine Psyche', subtitle: 'Entdecke kleine Gewohnheiten, die dich im Alltag stärken.' },
-      { title: 'Damit es dir gut geht – heute und morgen', subtitle: 'Finde heraus, was dir guttut und wie du langfristig für dich sorgen kannst.' }
+      { title: 'Mach dir den Alltag etwas leichter.', subtitle: 'Entdecke kleine Dinge, die dir guttun und dich stärken.' },
+      { title: 'Damit es dir gut geht – heute und morgen', subtitle: 'Finde heraus, was dir guttut und wie du langfristig für dich sorgen kannst.' },
+      { title: 'Was tut dir gut?', subtitle: 'Finde heraus, was dir im Alltag Kraft gibt und deine Psyche stärkt.' },
+      { title: 'Mehr von dem, was dir guttut.', subtitle: 'Entdecke kleine Dinge, die deine Psyche im Alltag stärken.' }
     ]
   },
   {
@@ -23,6 +25,7 @@ export const steps = [
         "cards": [
             {
                 "id": "jung",
+                "label": "Ich bin jugendlich oder jung erwachsen",
                 "title": "Jugendliche und junge Erwachsene",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -33,6 +36,7 @@ export const steps = [
             },
             {
                 "id": "erwachsen",
+                "label": "Ich bin erwachsen",
                 "title": "Erwachsene",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -43,6 +47,7 @@ export const steps = [
             },
             {
                 "id": "aelter",
+                "label": "Ich bin 65 oder älter",
                 "title": "Menschen ab 65",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -53,6 +58,7 @@ export const steps = [
             },
             {
                 "id": "eltern",
+                "label": "Ich bin Mutter oder Vater",
                 "title": "Eltern",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -63,6 +69,7 @@ export const steps = [
             },
             {
                 "id": "angehoerige",
+                "label": "Ich bin angehörig oder kenne jemanden, um den ich mir Sorgen mache",
                 "title": "Angehörige und Bekannte",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -73,6 +80,7 @@ export const steps = [
             },
             {
                 "id": "fachpersonen",
+                "label": "Ich bin Fachperson",
                 "title": "Fachpersonen",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -83,6 +91,7 @@ export const steps = [
             },
             {
                 "id": "gemeinden",
+                "label": "Ich bin für eine Gemeinde hier",
                 "title": "Gemeinden",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -235,6 +244,15 @@ export const steps = [
             }
         ],
         "compact": true
+    },
+    {
+        title: 'Wie geht’s dir?',
+        cards: [
+            { title: 'Mir geht’s nicht so gut', href: '#nutzungsversprechen/c/hilfe' },
+            { title: 'Mir geht’s gut, aber ich mache mir Sorgen um jemanden', href: '#nutzungsversprechen/a/angehoerige' },
+            { title: 'Mir geht’s gut, das soll so bleiben', href: '#nutzungsversprechen/c/gesund' },
+            { title: 'Ich weiss es nicht so recht', href: '#einstieg' }
+        ]
     }
 ]
   },

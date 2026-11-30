@@ -136,8 +136,9 @@ function render() {
     content.classList.add('promises-page');
     const controls = element('div', undefined, { class: 'promise-controls', role: 'group', 'aria-label': 'Nutzungsversprechen auswählen' });
     const preview = element('section', undefined, { class: 'promise-preview', 'aria-live': 'polite', 'aria-atomic': 'true' });
-    const buttons = [...step.variants, null].map((variant, position) => {
-      const control = button(position === 3 ? 'Alle' : String.fromCharCode(65 + position), () => {
+    const labels = step.variants.map((_, position) => String.fromCharCode(65 + position));
+    const buttons = [...labels, 'Alle'].map((label, position) => {
+      const control = button(label, () => {
         activePromise = position;
         updatePromise();
       });
@@ -146,11 +147,12 @@ function render() {
     });
     function updatePromise() {
       buttons.forEach((control, position) => control.setAttribute('aria-pressed', String(position === activePromise)));
-      preview.classList.toggle('promise-comparison', activePromise === 3);
-      const variants = activePromise === 3 ? step.variants : [step.variants[activePromise]];
+      const showAll = activePromise === step.variants.length;
+      preview.classList.toggle('promise-comparison', showAll);
+      const variants = showAll ? step.variants : [step.variants[activePromise]];
       preview.replaceChildren(...variants.map((variant, position) => {
         const site = element('article', undefined, { class: 'promise-site' });
-        if (activePromise === 3) site.append(element('p', String.fromCharCode(65 + position), { class: 'comparison-label' }));
+        if (showAll) site.append(element('p', labels[position], { class: 'comparison-label' }));
         const header = element('div', undefined, { class: 'wire-header', 'aria-hidden': 'true' });
         header.append(element('span', undefined, { class: 'wire-logo' }));
         const menu = element('div', undefined, { class: 'wire-menu' });
@@ -175,20 +177,21 @@ function render() {
   }
 
   if (step.type === 'entry') {
-    const variantIndex = Math.max(0, ['a', 'b', 'c'].indexOf(variantId));
+    const variantKeys = step.variants.map((_, position) => String.fromCharCode(97 + position));
+    const variantIndex = Math.max(0, variantKeys.indexOf(variantId));
     const variant = step.variants[variantIndex];
     if (variant.compact) content.classList.add('uniform-entry');
-    const variantKey = ['a', 'b', 'c'][variantIndex];
+    const variantKey = variantKeys[variantIndex];
     const base = `${step.id}/${variantKey}`;
     const controls = element('div', undefined, { class: 'promise-controls', role: 'group', 'aria-label': 'Einstiegsvariante auswählen' });
-    step.variants.forEach((item, position) => {
-      const control = button(String.fromCharCode(65 + position), () => route(`${step.id}/${['a', 'b', 'c'][position]}`));
+    variantKeys.forEach((key, position) => {
+      const control = button(key.toUpperCase(), () => route(`${step.id}/${key}`));
       control.setAttribute('aria-pressed', String(position === variantIndex));
       controls.append(control);
     });
     content.append(controls);
     const panel = element('section', undefined, { class: 'entry-panel' });
-    const card = variant.cards.find(item => item.id === cardId);
+    const card = cardId && variant.cards.find(item => item.id === cardId);
     if (variant.groups && !card) panel.classList.add('grouped-entry');
     if ((variant.groups || variant.compact) && !card) content.classList.add('compact-entry');
     else content.classList.remove('compact-entry', 'uniform-entry');
@@ -207,8 +210,8 @@ function render() {
         if (group.title) section.append(element('h3', group.title));
         const grid = element('div', undefined, { class: 'entry-grid' });
         variant.cards.filter(item => !group.id || item.group === group.id).forEach(item => {
-          const link = element('a', undefined, { class: 'entry-card', href: `#${base}/${item.id}` });
-          link.append(element(group.title ? 'h4' : 'h3', item.title));
+          const link = element('a', undefined, { class: 'entry-card', href: item.href ?? `#${base}/${item.id}` });
+          link.append(element(group.title ? 'h4' : 'h3', item.label ?? item.title));
           if (item.text) link.append(element('p', item.text));
           link.append(element('span', '→', { class: 'entry-card-action', 'aria-hidden': 'true' }));
           grid.append(link);
@@ -320,7 +323,7 @@ function render() {
     // Bestehende Angebote bleiben unter der neuen rollenbezogenen Struktur auffindbar.
     const originalOffers = {
       'Meine Psyche stärken': [
-        ['Impulse für die Psyche', '/impulse-fuer-die-psyche'],
+        ['Impulse für die Psyche', '#konzept/impulse'],
         ['Tipps für den Alltag', '/tipps'],
         ['App', '/wie-gehts-dir-app']
       ],
@@ -343,44 +346,68 @@ function render() {
       ],
       'Angebote und Fachinputs finden': [['Adressen & Angebote', '/adressen-und-angebote/ich-suche-unterstuetzung']]
     };
+    const menuOverview = element('div', undefined, { class: 'website-menu-overview' });
+    const menuLevel = element('div', undefined, { class: 'website-menu-level', hidden: '' });
+    function showMenuOverview() {
+      menuLevel.hidden = true;
+      menuOverview.hidden = false;
+    }
     menuGroups.forEach(group => {
       const section = element('section');
       section.append(element('h2', group.title));
       group.links.forEach(([label, href]) => {
         const item = element('div', undefined, { class: 'website-menu-item' });
-        const link = element('a', label, { href });
-        if (href.startsWith('https://')) {
-          link.setAttribute('target', '_blank');
-          link.setAttribute('rel', 'noopener noreferrer');
-        }
         const offers = originalOffers[label];
         if (offers) {
-          const submenu = element('details', undefined, { class: 'website-submenu' });
-          submenu.append(element('summary', label));
-          const list = element('ul');
-          const overview = element('li');
-          link.textContent = 'Überblick';
-          overview.append(link);
-          list.append(overview);
-          offers.forEach(([offer, path]) => {
-            const entry = element('li');
-            entry.append(element('a', offer, { href: `https://www.wie-gehts-dir.ch${path}`, target: '_blank', rel: 'noopener noreferrer' }));
-            list.append(entry);
+          const openLevel = button(label, () => {
+            const back = button('← Zurück', () => {
+              showMenuOverview();
+              openLevel.focus();
+            });
+            back.className = 'website-menu-back';
+            const list = element('ul');
+            const overview = element('li');
+            overview.append(element('a', 'Überblick', { href }));
+            list.append(overview);
+            offers.forEach(([offer, path]) => {
+              const entry = element('li');
+              const link = path.startsWith('#')
+                ? element('a', offer, { href: path })
+                : element('a', offer, { href: `https://www.wie-gehts-dir.ch${path}`, target: '_blank', rel: 'noopener noreferrer' });
+              link.addEventListener('click', () => {
+                if (window.location.hash === path) render();
+              });
+              entry.append(link);
+              list.append(entry);
+            });
+            menuLevel.replaceChildren(back, element('h2', label), list);
+            menuOverview.hidden = true;
+            menuLevel.hidden = false;
+            menuNav.scrollTop = 0;
+            back.focus();
           });
-          submenu.append(list);
-          item.append(submenu);
-        } else item.append(link);
+          openLevel.className = 'website-menu-next';
+          item.append(openLevel);
+        } else {
+          const link = element('a', label, { href });
+          if (href.startsWith('https://')) {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+          }
+          item.append(link);
+        }
         section.append(item);
       });
-      menuNav.append(section);
+      menuOverview.append(section);
     });
     const menuClose = button('Schliessen ×', () => { menu.open = false; menu.querySelector('summary').focus(); });
     menuClose.className = 'website-menu-close';
-    menuNav.prepend(menuClose);
+    menuNav.append(menuClose, menuOverview, menuLevel);
     menu.append(menuNav);
     const shade = element('div', undefined, { class: 'website-menu-shade', 'aria-hidden': 'true', hidden: '' });
     shade.addEventListener('click', () => { menu.open = false; menu.querySelector('summary').focus(); });
     menu.addEventListener('toggle', () => {
+      if (!menu.open) showMenuOverview();
       shade.hidden = !menu.open;
       page.classList.toggle('website-menu-open', menu.open);
       brand.inert = menu.open;
@@ -396,7 +423,7 @@ function render() {
     const subpage = id.split('/')[1] || step.defaultPage;
     const topics = steps.find(item => item.type === 'entry').variants[2].cards;
     const topic = topics.find(item => item.id === subpage);
-    if (subpage) {
+    if (subpage && subpage !== 'impulse') {
       if (subpage === 'ki-coach') page.classList.add('website-coach-page');
       const colorIndex = subpage === 'angebote' ? 3 : Math.max(0, topics.indexOf(topic)) % 6;
       const colorClass = `qa-color-${colorIndex}`;
@@ -441,7 +468,13 @@ function render() {
         const points = subpage === 'ki-coach' ? ['Fragen zur psychischen Gesundheit stellen', 'Gedanken und Bedürfnisse reflektieren', 'Passende Informationen und Angebote entdecken']
           : subpage === 'angebote' ? ['Persönliche Beratung vor Ort kennenlernen', 'Online-Angebote entdecken', 'Auch als Angehörige Unterstützung suchen'] : topic?.items || [];
         const list = element('ul');
-        points.forEach(item => list.append(element('li', item)));
+        if (subpage === 'gesund') {
+          const impulses = element('section', undefined, { 'aria-labelledby': 'website-impulses-title' });
+          impulses.append(element('h3', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-impulses-title' }));
+          sub.append(impulses);
+        }
+        points.filter(item => subpage !== 'gesund' || item !== 'Stärkende Gewohnheiten entdecken')
+          .forEach(item => list.append(element('li', item)));
         sub.append(list);
         const related = element('div', undefined, { class: 'website-related' });
         related.append(element('a', 'Fragen und Antworten entdecken', { href: '#tree-testing' }), element('a', 'Zum Selbstcheck', { href: '#konzept/selbstcheck' }));
@@ -481,6 +514,35 @@ function render() {
     const offersText = element('div');
     offersText.append(element('h2', 'Adressen und Angebote', { id: 'website-offers-title' }), element('p', 'Du möchtest mit jemandem sprechen oder suchst Unterstützung? Entdecke passende Anlaufstellen und Angebote – für dich oder für jemanden in deinem Umfeld.'), element('a', 'Unterstützung finden →', { href: '#konzept/angebote', class: 'website-cta' }));
     offers.append(offersText);
+    const impulses = element('section', undefined, { class: 'website-impulses', 'aria-labelledby': 'website-home-impulses-title' });
+    const impulseTitle = element('h2', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-home-impulses-title', tabindex: '-1' });
+    impulses.append(impulseTitle);
+    const impulseGrid = element('div', undefined, { class: 'website-impulse-grid' });
+    [
+      ['Gespräch suchen', 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.', 'gespraech-suchen'],
+      ['Beziehungen pflegen', 'Schreib jemandem, von dem du länger nichts gehört hast.', 'beziehungen-pflegen'],
+      ['Lebensstil beachten', 'Mach heute in einer Pause einen kurzen Spaziergang.', 'lebensstil-beachten'],
+      ['Neues entdecken', 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.', 'neues-entdecken'],
+      ['Selbstwert erkennen', 'Notiere heute Abend eine Sache, die dir gelungen ist.', 'selbstwert-erkennen'],
+      ['Unterstützung annehmen', 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.', 'unterstuetzung-annehmen']
+    ].forEach(([title, action, slug]) => {
+      const impulse = element('article', undefined, { class: 'website-impulse' });
+      const link = element('a', 'Mehr erfahren', {
+        class: 'website-impulse-link',
+        'aria-label': `Mehr erfahren: ${title}`,
+        target: '_blank',
+        rel: 'noopener noreferrer'
+      });
+      link.href = `https://www.wie-gehts-dir.ch/impulse-fuer-die-psyche/${slug}`;
+      impulse.append(
+        element('span', undefined, { class: 'website-impulse-icon', 'aria-hidden': 'true' }),
+        element('h3', title),
+        element('p', action),
+        link
+      );
+      impulseGrid.append(impulse);
+    });
+    impulses.append(impulseGrid);
     const news = element('section', undefined, { class: 'website-news', 'aria-labelledby': 'website-news-title' });
     const newsHeader = element('div', undefined, { class: 'website-section-heading' });
     newsHeader.append(element('h2', 'Aktuelles', { id: 'website-news-title' }), element('a', 'Alle Beiträge →', { href: 'https://www.wie-gehts-dir.ch/aktuelles', target: '_blank', rel: 'noopener noreferrer' }));
@@ -498,8 +560,13 @@ function render() {
     news.append(newsHeader, newsGrid);
     const footer = element('footer', undefined, { class: 'website-footer' });
     footer.append(element('p', 'Wie geht’s dir? · Psychische Gesundheit stärken'), element('a', 'Fragen und Antworten entdecken →', { href: '#tree-testing' }));
-    page.append(siteHeader, hero, situations, offers, news, footer, shade);
+    page.append(siteHeader, hero, situations, offers, impulses, news, footer, shade);
     content.append(page);
+    if (subpage === 'impulse') {
+      impulseTitle.focus({ preventScroll: true });
+      impulseTitle.scrollIntoView();
+      return;
+    }
   }
 
   if (step.type === 'choice') {
