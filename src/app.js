@@ -512,19 +512,27 @@ function render() {
     impulses.append(element('h2', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-home-impulses-title' }));
     const impulseGrid = element('div', undefined, { class: 'website-impulse-grid' });
     [
-      ['Gespräch suchen', 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.'],
-      ['Beziehungen pflegen', 'Schreib jemandem, von dem du länger nichts gehört hast.'],
-      ['Lebensstil beachten', 'Mach heute in einer Pause einen kurzen Spaziergang.'],
-      ['Neues entdecken', 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.'],
-      ['Selbstwert erkennen', 'Notiere heute Abend eine Sache, die dir gelungen ist.'],
-      ['Unterstützung annehmen', 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.']
-    ].forEach(([title, action]) => {
+      ['Gespräch suchen', 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.', 'gespraech-suchen'],
+      ['Beziehungen pflegen', 'Schreib jemandem, von dem du länger nichts gehört hast.', 'beziehungen-pflegen'],
+      ['Lebensstil beachten', 'Mach heute in einer Pause einen kurzen Spaziergang.', 'lebensstil-beachten'],
+      ['Neues entdecken', 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.', 'neues-entdecken'],
+      ['Selbstwert erkennen', 'Notiere heute Abend eine Sache, die dir gelungen ist.', 'selbstwert-erkennen'],
+      ['Unterstützung annehmen', 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.', 'unterstuetzung-annehmen']
+    ].forEach(([title, action, slug]) => {
       const impulse = element('article', undefined, { class: 'website-impulse' });
       impulse.append(
         element('span', undefined, { class: 'website-impulse-icon', 'aria-hidden': 'true' }),
         element('h3', title),
         element('p', action)
       );
+      const more = element('a', 'Mehr erfahren', {
+        class: 'website-impulse-link',
+        'aria-label': `Mehr erfahren: ${title}`,
+        target: '_blank',
+        rel: 'noopener noreferrer'
+      });
+      more.href = `https://www.wie-gehts-dir.ch/impulse-fuer-die-psyche/${slug}`;
+      impulse.append(more);
       impulseGrid.append(impulse);
     });
     impulses.append(impulseGrid);
