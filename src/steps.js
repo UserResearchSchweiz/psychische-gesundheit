@@ -11,7 +11,9 @@ export const steps = [
     variants: [
       { title: 'Stärke deine psychische Gesundheit', subtitle: 'Entdecke einfache Tipps, die dir im Alltag guttun.' },
       { title: 'Pflege für deine Psyche', subtitle: 'Entdecke kleine Gewohnheiten, die dich im Alltag stärken.' },
-      { title: 'Damit es dir gut geht – heute und morgen', subtitle: 'Finde heraus, was dir guttut und wie du langfristig für dich sorgen kannst.' }
+      { title: 'Damit es dir gut geht – heute und morgen', subtitle: 'Finde heraus, was dir guttut und wie du langfristig für dich sorgen kannst.' },
+      { title: 'Was tut dir gut?', subtitle: 'Finde heraus, was dir im Alltag Kraft gibt und deine Psyche stärkt.' },
+      { title: 'Mehr von dem, was dir guttut.', subtitle: 'Entdecke kleine Dinge, die deine Psyche im Alltag stärken.' }
     ]
   },
   {

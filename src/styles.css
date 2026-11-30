@@ -61,7 +61,7 @@ h1:focus { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) { .step-number { transition: none; } }
 
-.promise-controls { display: flex; gap: 10px; margin-block: 28px 0; }
+.promise-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 28px 0; }
 .promise-controls button { min-width: 44px; padding: 8px 14px; font-size: 14px; font-weight: 700; }
 .promise-controls button[aria-pressed="true"] { color: #fff; background: #292929; border-color: #292929; }
 .promise-preview { padding-block: clamp(104px, 14vw, 168px) clamp(36px, 6vw, 72px); min-height: 300px; }
