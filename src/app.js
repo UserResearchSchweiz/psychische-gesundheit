@@ -323,7 +323,7 @@ function render() {
     // Bestehende Angebote bleiben unter der neuen rollenbezogenen Struktur auffindbar.
     const originalOffers = {
       'Meine Psyche stärken': [
-        ['Impulse für die Psyche', '/impulse-fuer-die-psyche'],
+        ['Impulse für die Psyche', '#konzept/impulse'],
         ['Tipps für den Alltag', '/tipps'],
         ['App', '/wie-gehts-dir-app']
       ],
@@ -371,7 +371,13 @@ function render() {
             list.append(overview);
             offers.forEach(([offer, path]) => {
               const entry = element('li');
-              entry.append(element('a', offer, { href: `https://www.wie-gehts-dir.ch${path}`, target: '_blank', rel: 'noopener noreferrer' }));
+              const link = path.startsWith('#')
+                ? element('a', offer, { href: path })
+                : element('a', offer, { href: `https://www.wie-gehts-dir.ch${path}`, target: '_blank', rel: 'noopener noreferrer' });
+              link.addEventListener('click', () => {
+                if (window.location.hash === path) render();
+              });
+              entry.append(link);
               list.append(entry);
             });
             menuLevel.replaceChildren(back, element('h2', label), list);
@@ -417,7 +423,7 @@ function render() {
     const subpage = id.split('/')[1] || step.defaultPage;
     const topics = steps.find(item => item.type === 'entry').variants[2].cards;
     const topic = topics.find(item => item.id === subpage);
-    if (subpage) {
+    if (subpage && subpage !== 'impulse') {
       if (subpage === 'ki-coach') page.classList.add('website-coach-page');
       const colorIndex = subpage === 'angebote' ? 3 : Math.max(0, topics.indexOf(topic)) % 6;
       const colorClass = `qa-color-${colorIndex}`;
@@ -509,7 +515,8 @@ function render() {
     offersText.append(element('h2', 'Adressen und Angebote', { id: 'website-offers-title' }), element('p', 'Du möchtest mit jemandem sprechen oder suchst Unterstützung? Entdecke passende Anlaufstellen und Angebote – für dich oder für jemanden in deinem Umfeld.'), element('a', 'Unterstützung finden →', { href: '#konzept/angebote', class: 'website-cta' }));
     offers.append(offersText);
     const impulses = element('section', undefined, { class: 'website-impulses', 'aria-labelledby': 'website-home-impulses-title' });
-    impulses.append(element('h2', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-home-impulses-title' }));
+    const impulseTitle = element('h2', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-home-impulses-title', tabindex: '-1' });
+    impulses.append(impulseTitle);
     const impulseGrid = element('div', undefined, { class: 'website-impulse-grid' });
     [
       ['Gespräch suchen', 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.', 'gespraech-suchen'],
@@ -555,6 +562,11 @@ function render() {
     footer.append(element('p', 'Wie geht’s dir? · Psychische Gesundheit stärken'), element('a', 'Fragen und Antworten entdecken →', { href: '#tree-testing' }));
     page.append(siteHeader, hero, situations, offers, impulses, news, footer, shade);
     content.append(page);
+    if (subpage === 'impulse') {
+      impulseTitle.focus({ preventScroll: true });
+      impulseTitle.scrollIntoView();
+      return;
+    }
   }
 
   if (step.type === 'choice') {
