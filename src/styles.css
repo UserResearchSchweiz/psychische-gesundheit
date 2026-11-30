@@ -305,8 +305,13 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-hero .website-coach-note { margin: 16px 0 0; font-size: 15px; }
 .website-offers { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); align-items: center; gap: 48px; padding: 48px clamp(24px, 5vw, 64px); background: #d9d4ed; }
 .website-offers img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
-.website-offers h2, .website-news h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.2; margin: 0 0 20px; }
+.website-offers h2, .website-impulses h2, .website-news h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.2; margin: 0 0 20px; }
 .website-offers p { font-size: 20px; line-height: 1.5; margin: 0 0 24px; }
+.website-impulses { padding: clamp(60px, 6vw, 88px) clamp(24px, 5vw, 64px); }
+.website-impulse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; }
+.website-impulse { background: #f7f5f1; border-radius: 14px; padding: 24px; }
+.website-impulse h3 { margin: 0 0 8px; }
+.website-impulse p { margin: 0; line-height: 1.5; }
 .website-news { padding: 48px clamp(24px, 5vw, 64px) 56px; }
 .website-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
 .website-section-heading a { color: inherit; }

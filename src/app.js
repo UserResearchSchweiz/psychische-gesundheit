@@ -508,6 +508,22 @@ function render() {
     const offersText = element('div');
     offersText.append(element('h2', 'Adressen und Angebote', { id: 'website-offers-title' }), element('p', 'Du möchtest mit jemandem sprechen oder suchst Unterstützung? Entdecke passende Anlaufstellen und Angebote – für dich oder für jemanden in deinem Umfeld.'), element('a', 'Unterstützung finden →', { href: '#konzept/angebote', class: 'website-cta' }));
     offers.append(offersText);
+    const impulses = element('section', undefined, { class: 'website-impulses', 'aria-labelledby': 'website-home-impulses-title' });
+    impulses.append(element('h2', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-home-impulses-title' }));
+    const impulseGrid = element('div', undefined, { class: 'website-impulse-grid' });
+    [
+      ['Gespräch suchen', 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.'],
+      ['Beziehungen pflegen', 'Schreib jemandem, von dem du länger nichts gehört hast.'],
+      ['Lebensstil beachten', 'Mach heute in einer Pause einen kurzen Spaziergang.'],
+      ['Neues entdecken', 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.'],
+      ['Selbstwert erkennen', 'Notiere heute Abend eine Sache, die dir gelungen ist.'],
+      ['Unterstützung annehmen', 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.']
+    ].forEach(([title, action]) => {
+      const impulse = element('article', undefined, { class: 'website-impulse' });
+      impulse.append(element('h3', title), element('p', action));
+      impulseGrid.append(impulse);
+    });
+    impulses.append(impulseGrid);
     const news = element('section', undefined, { class: 'website-news', 'aria-labelledby': 'website-news-title' });
     const newsHeader = element('div', undefined, { class: 'website-section-heading' });
     newsHeader.append(element('h2', 'Aktuelles', { id: 'website-news-title' }), element('a', 'Alle Beiträge →', { href: 'https://www.wie-gehts-dir.ch/aktuelles', target: '_blank', rel: 'noopener noreferrer' }));
@@ -525,7 +541,7 @@ function render() {
     news.append(newsHeader, newsGrid);
     const footer = element('footer', undefined, { class: 'website-footer' });
     footer.append(element('p', 'Wie geht’s dir? · Psychische Gesundheit stärken'), element('a', 'Fragen und Antworten entdecken →', { href: '#tree-testing' }));
-    page.append(siteHeader, hero, situations, offers, news, footer, shade);
+    page.append(siteHeader, hero, situations, offers, impulses, news, footer, shade);
     content.append(page);
   }
 
