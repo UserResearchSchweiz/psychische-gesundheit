@@ -79,7 +79,7 @@ export function renderOffers(host) {
   const orientation = el('section', undefined, { 'aria-labelledby': 'offers-orientation-title' });
   orientation.append(
     el('h3', 'Du bist unsicher, welche Hilfe passt?', { id: 'offers-orientation-title' }),
-    el('a', 'Mit dem KI-Coach Orientierung finden', { href: '#konzept/ki-coach', class: 'website-cta' })
+    el('a', 'Mit dem KI-Coach Orientierung finden', { href: '#konzept/ki-coach', class: 'website-cta offers-coach-cta' })
   );
   host.append(intro, orientation, form, count, results, el('p', 'Prototyp mit einer Auswahl aus wie-gehts-dir.ch. Keine vollständige Liste. Kontakt, Erreichbarkeit und Bedingungen bitte direkt beim Anbieter prüfen. Deine Suche wird nicht gespeichert oder übermittelt.', { class: 'offers-note' }));
   update();
