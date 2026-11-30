@@ -244,6 +244,15 @@ export const steps = [
             }
         ],
         "compact": true
+    },
+    {
+        title: 'Wie geht’s dir?',
+        cards: [
+            { title: 'Mir geht’s nicht so gut', href: '#nutzungsversprechen/c/hilfe' },
+            { title: 'Mir geht’s gut, aber ich mache mir Sorgen um jemanden', href: '#nutzungsversprechen/a/angehoerige' },
+            { title: 'Mir geht’s gut, das soll so bleiben', href: '#nutzungsversprechen/c/gesund' },
+            { title: 'Ich weiss es nicht so recht', href: '#einstieg' }
+        ]
     }
 ]
   },

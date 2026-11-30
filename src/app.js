@@ -177,20 +177,21 @@ function render() {
   }
 
   if (step.type === 'entry') {
-    const variantIndex = Math.max(0, ['a', 'b', 'c'].indexOf(variantId));
+    const variantKeys = step.variants.map((_, position) => String.fromCharCode(97 + position));
+    const variantIndex = Math.max(0, variantKeys.indexOf(variantId));
     const variant = step.variants[variantIndex];
     if (variant.compact) content.classList.add('uniform-entry');
-    const variantKey = ['a', 'b', 'c'][variantIndex];
+    const variantKey = variantKeys[variantIndex];
     const base = `${step.id}/${variantKey}`;
     const controls = element('div', undefined, { class: 'promise-controls', role: 'group', 'aria-label': 'Einstiegsvariante auswählen' });
-    step.variants.forEach((item, position) => {
-      const control = button(String.fromCharCode(65 + position), () => route(`${step.id}/${['a', 'b', 'c'][position]}`));
+    variantKeys.forEach((key, position) => {
+      const control = button(key.toUpperCase(), () => route(`${step.id}/${key}`));
       control.setAttribute('aria-pressed', String(position === variantIndex));
       controls.append(control);
     });
     content.append(controls);
     const panel = element('section', undefined, { class: 'entry-panel' });
-    const card = variant.cards.find(item => item.id === cardId);
+    const card = cardId && variant.cards.find(item => item.id === cardId);
     if (variant.groups && !card) panel.classList.add('grouped-entry');
     if ((variant.groups || variant.compact) && !card) content.classList.add('compact-entry');
     else content.classList.remove('compact-entry', 'uniform-entry');
@@ -209,7 +210,7 @@ function render() {
         if (group.title) section.append(element('h3', group.title));
         const grid = element('div', undefined, { class: 'entry-grid' });
         variant.cards.filter(item => !group.id || item.group === group.id).forEach(item => {
-          const link = element('a', undefined, { class: 'entry-card', href: `#${base}/${item.id}` });
+          const link = element('a', undefined, { class: 'entry-card', href: item.href ?? `#${base}/${item.id}` });
           link.append(element(group.title ? 'h4' : 'h3', item.label ?? item.title));
           if (item.text) link.append(element('p', item.text));
           link.append(element('span', '→', { class: 'entry-card-action', 'aria-hidden': 'true' }));
