@@ -253,7 +253,7 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-cta:hover { background: #f0c000; }
 .website-situations { padding: 44px clamp(24px, 5vw, 64px) 56px; }
 .website-situations > h2 { font-size: clamp(25px, 3vw, 34px); line-height: 1.2; margin: 0 0 28px; max-width: 680px; }
-.website-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.website-card-grid, .website-impulse-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .website-topic { background: var(--qa-color); color: #322a36; text-decoration: none; padding: 24px; border-radius: 14px; display: flex; flex-direction: column; min-height: 192px; }
 .website-topic h3 { font-size: 22px; line-height: 1.2; margin: 0 0 24px; }
 .website-topic span { margin-top: auto; align-self: flex-end; font-size: 26px; }
@@ -261,8 +261,8 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-footer { background: #f2eee6; padding: 28px clamp(24px, 5vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 15px; }
 .website-footer p { margin: 0; }
 .website-footer a { color: inherit; }
-@media (max-width: 800px) { .website-hero { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; } .website-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .website-hero { grid-template-columns: 1fr; } .website-hero-image { max-width: 240px; margin-inline: auto; } .website-card-grid, .website-menu-panel { grid-template-columns: 1fr; } .website-menu-panel { max-height: 65svh; overflow: auto; } }
+@media (max-width: 800px) { .website-hero { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; } .website-card-grid, .website-impulse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .website-hero { grid-template-columns: 1fr; } .website-hero-image { max-width: 240px; margin-inline: auto; } .website-card-grid, .website-impulse-grid, .website-menu-panel { grid-template-columns: 1fr; } .website-menu-panel { max-height: 65svh; overflow: auto; } }
 
 .website-header, .website-hero { background: #f4cce6; }
 .website-hero-image { background: transparent; }
@@ -309,9 +309,6 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-offers p { font-size: 20px; line-height: 1.5; margin: 0 0 24px; }
 .website-impulses { padding: clamp(60px, 6vw, 88px) clamp(24px, 5vw, 64px); }
 .website-impulses > h2 { margin-bottom: 28px; }
-.website-impulse-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-@media (max-width: 900px) { .website-impulse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .website-impulse-grid { grid-template-columns: minmax(0, 1fr); } }
 .website-impulse { display: grid; grid-template-rows: auto auto 1fr auto; align-items: start; gap: 12px; background: var(--impulse-tile); color: #231c26; border-radius: 14px; padding: 24px; }
 .website-impulse:nth-child(1) { --impulse-tile: #d6e1a3; --impulse-shape: #2a5b26; }
 .website-impulse:nth-child(2) { --impulse-tile: #f4b5af; --impulse-shape: #ffe552; }
