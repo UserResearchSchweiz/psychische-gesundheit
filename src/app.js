@@ -520,19 +520,18 @@ function render() {
       ['Unterstützung annehmen', 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.', 'unterstuetzung-annehmen']
     ].forEach(([title, action, slug]) => {
       const impulse = element('article', undefined, { class: 'website-impulse' });
-      const heading = element('h3');
-      const link = element('a', title, {
+      const link = element('a', 'Mehr erfahren', {
         class: 'website-impulse-link',
+        'aria-label': `Mehr erfahren: ${title}`,
         target: '_blank',
         rel: 'noopener noreferrer'
       });
       link.href = `https://www.wie-gehts-dir.ch/impulse-fuer-die-psyche/${slug}`;
-      link.append(element('span', ' ↗', { 'aria-hidden': 'true' }));
-      heading.append(link);
       impulse.append(
         element('span', undefined, { class: 'website-impulse-icon', 'aria-hidden': 'true' }),
-        heading,
-        element('p', action)
+        element('h3', title),
+        element('p', action),
+        link
       );
       impulseGrid.append(impulse);
     });
