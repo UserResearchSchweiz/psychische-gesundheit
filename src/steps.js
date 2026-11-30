@@ -25,6 +25,7 @@ export const steps = [
         "cards": [
             {
                 "id": "jung",
+                "label": "Ich bin jugendlich oder jung erwachsen",
                 "title": "Jugendliche und junge Erwachsene",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -35,6 +36,7 @@ export const steps = [
             },
             {
                 "id": "erwachsen",
+                "label": "Ich bin erwachsen",
                 "title": "Erwachsene",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -45,6 +47,7 @@ export const steps = [
             },
             {
                 "id": "aelter",
+                "label": "Ich bin 65 oder älter",
                 "title": "Menschen ab 65",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -55,6 +58,7 @@ export const steps = [
             },
             {
                 "id": "eltern",
+                "label": "Ich bin Mutter oder Vater",
                 "title": "Eltern",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -65,6 +69,7 @@ export const steps = [
             },
             {
                 "id": "angehoerige",
+                "label": "Ich bin angehörig oder kenne jemanden, um den ich mir Sorgen mache",
                 "title": "Angehörige und Bekannte",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -75,6 +80,7 @@ export const steps = [
             },
             {
                 "id": "fachpersonen",
+                "label": "Ich bin Fachperson",
                 "title": "Fachpersonen",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [
@@ -85,6 +91,7 @@ export const steps = [
             },
             {
                 "id": "gemeinden",
+                "label": "Ich bin für eine Gemeinde hier",
                 "title": "Gemeinden",
                 "detail": "Was interessiert dich in dieser Rolle?",
                 "items": [

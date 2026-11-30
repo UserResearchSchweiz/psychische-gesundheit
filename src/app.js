@@ -210,7 +210,7 @@ function render() {
         const grid = element('div', undefined, { class: 'entry-grid' });
         variant.cards.filter(item => !group.id || item.group === group.id).forEach(item => {
           const link = element('a', undefined, { class: 'entry-card', href: `#${base}/${item.id}` });
-          link.append(element(group.title ? 'h4' : 'h3', item.title));
+          link.append(element(group.title ? 'h4' : 'h3', item.label ?? item.title));
           if (item.text) link.append(element('p', item.text));
           link.append(element('span', '→', { class: 'entry-card-action', 'aria-hidden': 'true' }));
           grid.append(link);
