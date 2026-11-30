@@ -10,7 +10,7 @@ export const steps = [
     id: 'start', type: 'promises', title: 'Versprechen',
     variants: [
       { title: 'Stärke deine psychische Gesundheit', subtitle: 'Entdecke einfache Tipps, die dir im Alltag guttun.' },
-      { title: 'Pflege für deine Psyche', subtitle: 'Entdecke kleine Gewohnheiten, die dich im Alltag stärken.' },
+      { title: 'Mach dir den Alltag etwas leichter.', subtitle: 'Entdecke kleine Dinge, die dir guttun und dich stärken.' },
       { title: 'Damit es dir gut geht – heute und morgen', subtitle: 'Finde heraus, was dir guttut und wie du langfristig für dich sorgen kannst.' },
       { title: 'Was tut dir gut?', subtitle: 'Finde heraus, was dir im Alltag Kraft gibt und deine Psyche stärkt.' },
       { title: 'Mehr von dem, was dir guttut.', subtitle: 'Entdecke kleine Dinge, die deine Psyche im Alltag stärken.' }
