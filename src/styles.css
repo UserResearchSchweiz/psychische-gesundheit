@@ -308,6 +308,7 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 .website-offers h2, .website-impulses h2, .website-news h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.2; margin: 0 0 20px; }
 .website-offers p { font-size: 20px; line-height: 1.5; margin: 0 0 24px; }
 .website-impulses { padding: clamp(60px, 6vw, 88px) clamp(24px, 5vw, 64px); }
+.website-impulses > h2 { margin-bottom: 28px; }
 .website-impulse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; }
 .website-impulse { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; gap: 12px; background: var(--impulse-tile); color: #231c26; border-radius: 14px; padding: 24px; }
 .website-impulse:nth-child(1) { --impulse-tile: #d6e1a3; --impulse-shape: #2a5b26; }
