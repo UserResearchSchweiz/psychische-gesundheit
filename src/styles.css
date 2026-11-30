@@ -280,15 +280,16 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 @media (max-width: 560px) { .website-menu-panel { max-height: none; padding: 24px; } .website-logo { width: 160px; max-height: 86px; } }
 
 .website-menu-panel .website-menu-item { margin-block: 16px; }
-.website-menu-panel .website-menu-item > a { font-size: 18px; font-weight: 700; text-decoration: none; margin-bottom: 4px; }
+.website-menu-panel .website-menu-item > a { font-size: 18px; font-weight: 400; text-decoration: none; margin-bottom: 4px; }
 .website-menu-panel .website-menu-item > a:hover { text-decoration: underline; }
 .website-menu-item p { margin: 0; font-size: 14px; line-height: 1.4; color: #625b65; }
 .website-menu-panel .website-menu-item > .website-menu-sublink { font-size: 14px; font-weight: 400; text-decoration: underline; margin-top: 8px; }
+.website-menu-overview > section + section { margin-top: 36px; }
 .website-menu-overview > section > h2 { color: #625b65; font-weight: 300; font-size: 23px; padding-bottom: 8px; border-bottom: 1px solid #d7d1c8; }
 
 .website-menu-panel { background: #fff; }
 
-.website-menu-panel .website-menu-item > .website-menu-next { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-size: 18px; font-weight: 700; }
+.website-menu-panel .website-menu-item > .website-menu-next { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-size: 18px; font-weight: 400; }
 .website-menu-next::after { content: '›' / ''; }
 .website-menu-panel .website-menu-item > .website-menu-next:hover { background: transparent; text-decoration: underline; }
 .website-menu-back { padding: 6px 10px; }
