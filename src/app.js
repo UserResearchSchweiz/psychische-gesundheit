@@ -520,7 +520,11 @@ function render() {
       ['Unterstützung annehmen', 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.']
     ].forEach(([title, action]) => {
       const impulse = element('article', undefined, { class: 'website-impulse' });
-      impulse.append(element('h3', title), element('p', action));
+      impulse.append(
+        element('span', undefined, { class: 'website-impulse-icon', 'aria-hidden': 'true' }),
+        element('h3', title),
+        element('p', action)
+      );
       impulseGrid.append(impulse);
     });
     impulses.append(impulseGrid);
