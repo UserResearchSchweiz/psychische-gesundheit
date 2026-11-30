@@ -444,7 +444,13 @@ function render() {
         const points = subpage === 'ki-coach' ? ['Fragen zur psychischen Gesundheit stellen', 'Gedanken und Bedürfnisse reflektieren', 'Passende Informationen und Angebote entdecken']
           : subpage === 'angebote' ? ['Persönliche Beratung vor Ort kennenlernen', 'Online-Angebote entdecken', 'Auch als Angehörige Unterstützung suchen'] : topic?.items || [];
         const list = element('ul');
-        points.forEach(item => list.append(element('li', item)));
+        if (subpage === 'gesund') {
+          const impulses = element('section', undefined, { 'aria-labelledby': 'website-impulses-title' });
+          impulses.append(element('h3', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-impulses-title' }));
+          sub.append(impulses);
+        }
+        points.filter(item => subpage !== 'gesund' || item !== 'Stärkende Gewohnheiten entdecken')
+          .forEach(item => list.append(element('li', item)));
         sub.append(list);
         const related = element('div', undefined, { class: 'website-related' });
         related.append(element('a', 'Fragen und Antworten entdecken', { href: '#tree-testing' }), element('a', 'Zum Selbstcheck', { href: '#konzept/selbstcheck' }));
