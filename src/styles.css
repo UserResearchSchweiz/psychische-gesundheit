@@ -393,7 +393,7 @@ main.website-page { padding: 38px 0 0; color: #322a36; }
 @media (max-width: 560px) { .offers-main-filters, .offers-extra { grid-template-columns: 1fr; } .offers-result { align-items: start; flex-direction: column; gap: 12px; } .offers-filters { padding: 18px; } }
 
 .offers-lead { margin-bottom: 22px; }
-.offers-coach-cta { padding: 10px 16px; border: 1px solid currentColor; background: transparent; }
+.offers-coach-cta { padding: 8px 12px; border: 1px solid currentColor; background: transparent; font-size: 15px; font-weight: 600; }
 .offers-coach-cta:hover { background: rgb(50 42 54 / 8%); }
 .offers-coach-cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .offers-lead span { display: inline; font-size: inherit; margin: 0; }
