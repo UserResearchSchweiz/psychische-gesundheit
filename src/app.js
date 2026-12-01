@@ -2,6 +2,138 @@ import { steps } from './steps.js';
 import { renderOffers } from './offers.js';
 import { getCheckResult } from './check-result.js';
 
+const campaignImpulses = [
+  {
+    slug: 'gespraech-suchen',
+    title: 'Gespräch suchen',
+    action: 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.',
+    detail: 'Geteiltes Leid ist halbes Leid. Geteilte Freude ist doppelte Freude. Sich mitteilen zu können und dabei verstanden und ernst genommen zu werden, wirkt entlastend und stärkt uns. Gespräche über unser Befinden helfen, unsere Gefühle einzuordnen und damit umzugehen. Für ein gelingendes Gespräch solltest du dir genügend Zeit nehmen und versuchen, deinem Gegenüber die volle Aufmerksamkeit zu schenken.',
+    questions: [
+      'Wenn du dich freust oder es dir schlecht geht: Mit wem sprichst du darüber? Wer hört dir zu?',
+      'Wann hast du zuletzt jemanden aus deinem Freundeskreis oder deiner Familie gefragt, wie es ihr/ihm wirklich geht?',
+      'Welche Gedanken drehen sich bei dir schon lange im Kreis und binden deine Energie? Redest du mit jemandem darüber, oder frisst du es eher in dich hinein?',
+      'Hast du dir heute schon Zeit genommen, um mit jemandem ein ehrliches, tiefgründiges Gespräch zu führen?'
+    ]
+  },
+  {
+    slug: 'beziehungen-pflegen',
+    title: 'Beziehungen pflegen',
+    action: 'Schreib jemandem, von dem du länger nichts gehört hast.',
+    detail: 'Gute, wertschätzende Beziehungen führen zu Sicherheit, Bestätigung, Hilfe und Orientierung. Nicht umsonst heisst es, dass man gemeinsam stark ist. Mit Freundinnen und Freunden kannst du streiten und dich versöhnen. Intimes wird vertraulich behandelt. Sie dürfen kritisieren und lassen dich dennoch sein, wie du bist. Da Beziehungen stets gegenseitig sind, muss man sie pflegen. Auch sich in einer Gruppe freiwillig für eine Aufgabe einzusetzen stärkt Beziehungen und erhöht nachweislich das Wohlbefinden.',
+    questions: [
+      'Mit wem willst du freie Zeit verbringen, mit wem nicht? Wer tut dir gut?',
+      'Lässt dir deine Lebensgestaltung Zeit für deine Freunde und Familie?',
+      'Wann hast du dich zuletzt bei deinem besten Freund oder deiner besten Freundin gemeldet?',
+      'Wann und wo hast du zuletzt jemand Nettes kennengelernt? Lässt sich das wiederholen?',
+      'In welcher Gruppe fühlst du dich wohl und wertgeschätzt?',
+      'Wie kannst du dich in deiner Gemeinschaft engagieren?'
+    ],
+    suggestions: [
+      'Führe gemeinsame Rituale ein, triff dich z. B. immer am ersten Montag im Monat mit deinen Freundinnen zum Kegeln, geh alle 14 Tage mit einem Freund oder einer Freundin ins Kino.',
+      'Greife zum Telefon und rufe jemanden an, den du länger nicht gesehen hast.',
+      'Bleibe im Kontakt mit deinen Freundinnen und Freunden, deiner Familie, über Gruppenchats, -videos oder SMS und frage, wie es ihnen geht.',
+      'Führe Tagebuch über nette Begegnungen.',
+      'Sprich es aus, wenn du über jemanden etwas Nettes denkst.',
+      'Finde neue Kontakte, z. B. indem du dich in einer Gemeinschaft einbringst oder ein neues Hobby ausprobierst.',
+      'Schau dich um, wer in der Familie oder Nachbarschaft sich über deine Hilfe freuen würde.',
+      'Melde dich als freiwillige Helferin/freiwilliger Helfer bei einem Ortsverein, dem Blutspendedienst, dem Fussballclub oder dem Schulfest. Die Gemeindeverwaltung / das Quartierzentrum kann dir Auskunft über die Vereine in deiner Umgebung geben. Angebote für Freiwilligenarbeit findest du auch bei benevol-jobs.ch.'
+    ]
+  },
+  {
+    slug: 'lebensstil-beachten',
+    title: 'Lebensstil beachten',
+    action: 'Mach heute in einer Pause einen kurzen Spaziergang.',
+    detail: 'Die Gesundheit von Psyche und Körper ist auch vom Lebensstil abhängig. Körperliche Bewegung und Aktivität machen Spass und sind ein notwendiger Gegenpol zur Überreizung durch Überinformation, Arbeitsstress und ein gesteigertes Lebenstempo. Auch Entspannung ist wichtig: Bewusstes Ein- und Ausatmen oder kurze Entspannungsphasen im Alltag wirken positiv auf Körper und Psyche. Zu einem gesunden Lebensstil gehören auch ausreichend Schlaf, eine ausgewogene Ernährung und ein massvoller Umgang mit Alkohol und anderen Suchtmitteln.',
+    questions: [
+      'Gibt es in deinem Alltag regelmässige Bewegungszeiten?',
+      'Wie bewegst du dich gerne? Schwimmen, Wandern, Laufen, Tanzen, Yoga, Gymnastik, Velofahren oder ...?',
+      'Hast du dich heute schon 30 Minuten am Stück bewegt?',
+      'Bei welchen Tätigkeiten kannst du am besten «abschalten»?',
+      'Gibt es in deinem Alltag Freiraum für bewusste Entspannungszeiten?',
+      'Welche Aktivitäten, z. B. Schreiben, Laufen oder Basteln, geben dir Kraft und Schwung'
+    ],
+    suggestions: [
+      'Steige eine Station früher aus dem Tram, benutze die Treppe statt des Lifts.',
+      'Geh spazieren oder führ den Hund der Nachbarn aus.',
+      'Verabrede dich zum Fussball- oder Boule-Spielen.',
+      'Tanze zu deiner Lieblingsmusik im Wohnzimmer, bis du ausser Atem bist.',
+      'Steh bei der Arbeit mindestens einmal pro Stunde auf. Telefoniere im Stehen.',
+      'Mach, was immer dir Spass macht, aber mach es regelmässig, am besten dreimal pro Woche während 30 Minuten.',
+      'Lausche am Morgen bewusst dem Gesang der Vögel.',
+      'Versetze dich in deiner Vorstellung an deinen Lieblingsort.',
+      'Nimm dir Zeit für Atem- und Entspannungsübungen, z. B. ganz früh am Morgen.',
+      'Probiere eine Entspannungstechnik aus – autogenes Training, Yoga, Meditation, Qi Gong – und bau sie in deinen Alltag ein.',
+      'Plane eine Bootstour am Wochenende, einen Trip in die Berge, einen Lese-Nachmittag im Liegestuhl oder auf dem Sofa.'
+    ]
+  },
+  {
+    slug: 'neues-entdecken',
+    title: 'Neues entdecken',
+    action: 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.',
+    detail: 'Neues lernen oder sich kreativ betätigen, ist eine Entdeckungsreise, die dich aus dem Alltag herausführt und neue Horizonte eröffnet. Indem du etwas Neues ausprobierst, entwickelst du dich weiter und stärkst dein Selbstwertgefühl. Durch kreative Aktivitäten lassen sich Gefühle und Erlebnisse ausdrücken und verarbeiten und Spannungen abbauen. Wir lernen nicht nur mit dem Hirn, sondern mit all unseren Sinnen.',
+    questions: [
+      'Wo kannst du dich kreativ ausleben?',
+      'Was kannst du besonders gut? (z. B. Kochen, Singen, Malen, Reparieren, Gärtnern, Schreinern, Nähen, Gestalten)',
+      'Wann und wie oft nimmst du dir Zeit für kreatives Gestalten?',
+      'Was willst du gerne können?',
+      'Was sind deine Talente/Fähigkeiten? Welche möchtest du nutzen?',
+      'Kannst du etwas, das du gerne jemandem beibringen würdest?'
+    ],
+    suggestions: [
+      'Gestalte deinen Balkon oder deine Wohnung um, indem du ausmistest, dekorierst, Dinge neu anordnest oder etwas Neues baust.',
+      'Baue ein Vogelhäuschen oder einen neuen Küchentisch.',
+      'Schreibe dein Leben auf oder mach etwas aus deinen vielen Fotografien.',
+      'Besuche einen Mal-, Töpfer- oder Näh-Kurs.',
+      'Lernen heisst nicht immer, die Schulbank drücken. Probiere aus, welches Wissen Videos aus dem Internet vermitteln. Auch Lernfestivals sind hervorragende Anlässe, um Neues auszuprobieren. Sicher entdeckst du an dir ganz neue Talente!',
+      'Lerne online Italienisch, Schwedisch oder Vogelstimmen erkennen.',
+      'Entdecke aktuelle Ausstellungen in Museen und plane deinen Besuch.',
+      'Lass dich von Kursprogrammen inspirieren: deine Schule, die Migros-Klubschule oder die Volkshochschule, Pro Senectute oder andere Anbieter liefern Ideen.'
+    ],
+    closing: 'Deiner Fantasie sind keine Grenzen gesetzt!'
+  },
+  {
+    slug: 'selbstwert-erkennen',
+    title: 'Selbstwert erkennen',
+    action: 'Notiere heute Abend eine Sache, die dir gelungen ist.',
+    detail: 'Kennst du jemanden, der sich selbst für perfekt hält und es auch ist? Wohl kaum. Gerade deine Unvollkommenheit macht dich einzigartig. Je besser es dir gelingt, dich selbst mit allen Ecken und Kanten zu akzeptieren, desto wohler fühlst du dich. Kennst du deine Ressourcen? Dann kannst du auch deine Schwächen besser verstehen und akzeptieren. In deinem ganzen Leben verbringst du mit niemandem mehr Zeit als mit dir selbst. Sei nachsichtig und wohlwollend mir dir selbst. Mit anderen bist du es auch.',
+    questions: [
+      'Wie tröstest du dich nach einem Rückschlag?',
+      'In welchem Bereich bist du mit dir selbst zufrieden?',
+      'Was macht dich zufrieden in deinen Beziehungen?',
+      'Was macht dich zufrieden in deinem Beruf?',
+      'Was ist dir heute gelungen, worüber du dich freuen kannst?',
+      'Über welche Fehler von heute kannst du lachen?'
+    ],
+    suggestions: [
+      'Klopfe dir bei Belastungen innerlich aufmunternd auf die Schulter oder lächle dich im Spiegel an. Das löst positive Gefühle aus.',
+      'Konzentriere dich auf deinen vitalen Rhythmus (Ernährung, Bewegung, Atmung, Schlaf).',
+      'Schreibe deine Gedanken auf: Was ist momentan gut für mich? Was nicht? Was kann ich selbst anpassen?',
+      'Verzeih dir und deinem Gegenüber, wenn du häufiger gereizt reagierst.',
+      'Tröste dich und deine Nächsten, wenn nicht alles wie gewohnt rund läuft.',
+      'Setze dir Tagesziele, die du einhalten kannst.'
+    ]
+  },
+  {
+    slug: 'unterstuetzung-annehmen',
+    title: 'Unterstützung annehmen',
+    action: 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.',
+    detail: 'Hilfe anzunehmen ist ein Zeichen von Stärke. Jeder steht irgendwo im Leben mal an. Familie und Freunde können eine wichtige Stütze sein. Manchmal fällt es jedoch leichter, mit Aussenstehenden zu reden. Wenn die Belastungen gross werden, ist es wichtig, dass du professionelle Hilfe suchst. Denn je länger eine psychische Belastung andauert, um so grösser ist die Gefahr, dass sie noch grösser oder zu einer Erkrankung wird.',
+    questions: [
+      'Nimmst du deinen eigenen Körper und seine Signale wahr und hörst du rechtzeitig auf sie?',
+      'Vertraust du darauf, dass es Hilfe gibt, wenn du danach fragst?',
+      'Was hält dich davon ab, um Unterstützung zu bitten? Befürchtest du, abgelehnt zu werden oder jemandem etwas schuldig zu sein?',
+      'Kannst du akzeptieren, dass Menschen Aufgaben anders lösen, als du es tun würdest?'
+    ],
+    suggestions: [
+      'Krisen haben wir alle. Rückschläge, Schocks oder Trauer brauchen Zeit, bis du sie emotional verarbeitet hast. Nimm dir diese Zeit, wenn du sie brauchst!',
+      'Konzentrier dich auf das, was du jetzt gut kannst. Alles, was dir im Moment schwerfällt oder nicht so wichtig ist, kannst du delegieren und dafür um Hilfe zu bitten.',
+      'Verschaffe dir Abstand: Du bist nicht für alles verantwortlich.',
+      'Menschen, die dir nahestehen, möchten wissen, wie sie für dich da sein können. Versuche zu benennen, was dir helfen könnte, und frage in deinem Umfeld nach konkreter Unterstützung.',
+      'Für andere da zu sein und sich gegenseitig zu unterstützen gibt Sinn im Leben und stärkt die Beziehung zu den Mitmenschen. Du weisst bestimmt aus eigener Erfahrung, dass dir Geben ein gutes Gefühl gibt.'
+    ]
+  }
+];
+
 // Flüchtiger Zustand: keine Cookies, kein Local Storage, keine Übermittlung.
 const answers = new Map();
 let activePromise = 0;
@@ -423,6 +555,52 @@ function render() {
     const subpage = id.split('/')[1] || step.defaultPage;
     const topics = steps.find(item => item.type === 'entry').variants[2].cards;
     const topic = topics.find(item => item.id === subpage);
+    const impulseSlug = subpage === 'impulse' ? cardId : undefined;
+    if (impulseSlug) {
+      const impulse = campaignImpulses.find(item => item.slug === impulseSlug);
+      const sub = element('section', undefined, { class: 'website-subpage' });
+      const title = element('h2', impulse?.title ?? 'Impuls nicht gefunden', { tabindex: '-1' });
+      sub.append(element('a', 'Zurück zu den Impulsen', { href: '#konzept/impulse', class: 'website-back' }), title);
+      if (impulse) {
+        sub.append(element('p', impulse.detail));
+        if (impulse.questions) {
+          const list = element('ul');
+          impulse.questions.forEach(question => list.append(element('li', question)));
+          sub.append(element('p', 'Wie steht es um dich?'), list);
+          if (impulse.suggestions) {
+            const suggestions = element('ul');
+            impulse.suggestions.forEach(text => suggestions.append(element('li', text)));
+            sub.append(element('p', 'Einige Anregungen:'), suggestions);
+          }
+          if (impulse.slug === 'gespraech-suchen') {
+            const tips = element('p', 'Viele Anregungen findest du in unseren ');
+            tips.append(element('a', 'Gesprächstipps', { href: '#konzept/gespraeche' }), document.createTextNode('.'));
+            sub.append(tips);
+          }
+          if (impulse.slug === 'selbstwert-erkennen') {
+            const resources = element('p', 'Finde mehr heraus über das Zusammenspiel von ');
+            resources.append(element('a', 'Ressourcen und Belastungen', { href: '#konzept/verstehen' }), document.createTextNode('.'));
+            sub.append(resources);
+          }
+          if (impulse.closing) sub.append(element('p', impulse.closing));
+          if (impulse.slug === 'unterstuetzung-annehmen') {
+            const offers = element('p', 'Falls es dir nicht gut geht und du ein offenes Ohr oder Hilfe suchst, findest du hier ');
+            offers.append(element('a', 'Adressen und Angebote', { href: '#konzept/angebote' }), document.createTextNode('.'));
+            sub.append(offers);
+          }
+          const overview = element('p', 'Zu allen ');
+          overview.append(element('a', '6 Impulsen für die psychische Gesundheit', { href: '#konzept/impulse' }), document.createTextNode('.'));
+          sub.append(overview);
+        } else {
+          sub.append(element('h3', 'Das kannst du heute ausprobieren'), element('p', impulse.action));
+        }
+      }
+      page.append(siteHeader, sub, shade);
+      content.append(page);
+      document.title = `${title.textContent} – Website-Prototyp`;
+      title.focus();
+      return;
+    }
     if (subpage && subpage !== 'impulse') {
       if (subpage === 'ki-coach') page.classList.add('website-coach-page');
       const colorIndex = subpage === 'angebote' ? 3 : Math.max(0, topics.indexOf(topic)) % 6;
@@ -470,7 +648,7 @@ function render() {
         const list = element('ul');
         if (subpage === 'gesund') {
           const impulses = element('section', undefined, { 'aria-labelledby': 'website-impulses-title' });
-          impulses.append(element('h3', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-impulses-title' }));
+          impulses.append(element('h3', 'Entdecke 6 Impulse', { id: 'website-impulses-title' }));
           sub.append(impulses);
         }
         points.filter(item => subpage !== 'gesund' || item !== 'Stärkende Gewohnheiten entdecken')
@@ -515,30 +693,15 @@ function render() {
     offersText.append(element('h2', 'Adressen und Angebote', { id: 'website-offers-title' }), element('p', 'Du möchtest mit jemandem sprechen oder suchst Unterstützung? Entdecke passende Anlaufstellen und Angebote – für dich oder für jemanden in deinem Umfeld.'), element('a', 'Unterstützung finden →', { href: '#konzept/angebote', class: 'website-cta' }));
     offers.append(offersText);
     const impulses = element('section', undefined, { class: 'website-impulses', 'aria-labelledby': 'website-home-impulses-title' });
-    const impulseTitle = element('h2', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-home-impulses-title', tabindex: '-1' });
+    const impulseTitle = element('h2', 'Entdecke 6 Impulse', { id: 'website-home-impulses-title', tabindex: '-1' });
     impulses.append(impulseTitle);
     const impulseGrid = element('div', undefined, { class: 'website-impulse-grid' });
-    [
-      ['Gespräch suchen', 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.', 'gespraech-suchen'],
-      ['Beziehungen pflegen', 'Schreib jemandem, von dem du länger nichts gehört hast.', 'beziehungen-pflegen'],
-      ['Lebensstil beachten', 'Mach heute in einer Pause einen kurzen Spaziergang.', 'lebensstil-beachten'],
-      ['Neues entdecken', 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.', 'neues-entdecken'],
-      ['Selbstwert erkennen', 'Notiere heute Abend eine Sache, die dir gelungen ist.', 'selbstwert-erkennen'],
-      ['Unterstützung annehmen', 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.', 'unterstuetzung-annehmen']
-    ].forEach(([title, action, slug]) => {
-      const impulse = element('article', undefined, { class: 'website-impulse' });
-      const link = element('a', 'Mehr erfahren', {
-        class: 'website-impulse-link',
-        'aria-label': `Mehr erfahren: ${title}`,
-        target: '_blank',
-        rel: 'noopener noreferrer'
-      });
-      link.href = `https://www.wie-gehts-dir.ch/impulse-fuer-die-psyche/${slug}`;
+    campaignImpulses.forEach(({ title, action, slug }) => {
+      const impulse = element('a', undefined, { class: 'website-impulse', href: `#konzept/impulse/${slug}` });
       impulse.append(
         element('span', undefined, { class: 'website-impulse-icon', 'aria-hidden': 'true' }),
         element('h3', title),
-        element('p', action),
-        link
+        element('p', action)
       );
       impulseGrid.append(impulse);
     });
