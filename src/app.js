@@ -66,7 +66,31 @@ const campaignImpulses = [
       'Plane eine Bootstour am Wochenende, einen Trip in die Berge, einen Lese-Nachmittag im Liegestuhl oder auf dem Sofa.'
     ]
   },
-  { slug: 'neues-entdecken', title: 'Neues entdecken', action: 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.', detail: 'Etwas Neues auszuprobieren kann Abwechslung bringen. Wähle etwas, das dich neugierig macht, und lass dir Zeit beim Ausprobieren.' },
+  {
+    slug: 'neues-entdecken',
+    title: 'Neues entdecken',
+    action: 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.',
+    detail: 'Neues lernen oder sich kreativ betätigen, ist eine Entdeckungsreise, die dich aus dem Alltag herausführt und neue Horizonte eröffnet. Indem du etwas Neues ausprobierst, entwickelst du dich weiter und stärkst dein Selbstwertgefühl. Durch kreative Aktivitäten lassen sich Gefühle und Erlebnisse ausdrücken und verarbeiten und Spannungen abbauen. Wir lernen nicht nur mit dem Hirn, sondern mit all unseren Sinnen.',
+    questions: [
+      'Wo kannst du dich kreativ ausleben?',
+      'Was kannst du besonders gut? (z. B. Kochen, Singen, Malen, Reparieren, Gärtnern, Schreinern, Nähen, Gestalten)',
+      'Wann und wie oft nimmst du dir Zeit für kreatives Gestalten?',
+      'Was willst du gerne können?',
+      'Was sind deine Talente/Fähigkeiten? Welche möchtest du nutzen?',
+      'Kannst du etwas, das du gerne jemandem beibringen würdest?'
+    ],
+    suggestions: [
+      'Gestalte deinen Balkon oder deine Wohnung um, indem du ausmistest, dekorierst, Dinge neu anordnest oder etwas Neues baust.',
+      'Baue ein Vogelhäuschen oder einen neuen Küchentisch.',
+      'Schreibe dein Leben auf oder mach etwas aus deinen vielen Fotografien.',
+      'Besuche einen Mal-, Töpfer- oder Näh-Kurs.',
+      'Lernen heisst nicht immer, die Schulbank drücken. Probiere aus, welches Wissen Videos aus dem Internet vermitteln. Auch Lernfestivals sind hervorragende Anlässe, um Neues auszuprobieren. Sicher entdeckst du an dir ganz neue Talente!',
+      'Lerne online Italienisch, Schwedisch oder Vogelstimmen erkennen.',
+      'Entdecke aktuelle Ausstellungen in Museen und plane deinen Besuch.',
+      'Lass dich von Kursprogrammen inspirieren: deine Schule, die Migros-Klubschule oder die Volkshochschule, Pro Senectute oder andere Anbieter liefern Ideen.'
+    ],
+    closing: 'Deiner Fantasie sind keine Grenzen gesetzt!'
+  },
   { slug: 'selbstwert-erkennen', title: 'Selbstwert erkennen', action: 'Notiere heute Abend eine Sache, die dir gelungen ist.', detail: 'Im Alltag gehen kleine Erfolge leicht unter. Denk auch an Dinge, die dir selbstverständlich vorkommen, etwa eine erledigte Aufgabe oder eine freundliche Geste.' },
   { slug: 'unterstuetzung-annehmen', title: 'Unterstützung annehmen', action: 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.', detail: 'Eine konkrete Bitte macht es anderen leichter, dich zu unterstützen. Überlege, was dir gerade helfen würde und wen du darum bitten könntest.' }
 ];
@@ -514,6 +538,7 @@ function render() {
             tips.append(element('a', 'Gesprächstipps', { href: '#konzept/gespraeche' }), document.createTextNode('.'));
             sub.append(tips);
           }
+          if (impulse.closing) sub.append(element('p', impulse.closing));
           const overview = element('p', 'Zu allen ');
           overview.append(element('a', '6 Impulsen für die psychische Gesundheit', { href: '#konzept/impulse' }), document.createTextNode('.'));
           sub.append(overview);
