@@ -91,7 +91,28 @@ const campaignImpulses = [
     ],
     closing: 'Deiner Fantasie sind keine Grenzen gesetzt!'
   },
-  { slug: 'selbstwert-erkennen', title: 'Selbstwert erkennen', action: 'Notiere heute Abend eine Sache, die dir gelungen ist.', detail: 'Im Alltag gehen kleine Erfolge leicht unter. Denk auch an Dinge, die dir selbstverständlich vorkommen, etwa eine erledigte Aufgabe oder eine freundliche Geste.' },
+  {
+    slug: 'selbstwert-erkennen',
+    title: 'Selbstwert erkennen',
+    action: 'Notiere heute Abend eine Sache, die dir gelungen ist.',
+    detail: 'Kennst du jemanden, der sich selbst für perfekt hält und es auch ist? Wohl kaum. Gerade deine Unvollkommenheit macht dich einzigartig. Je besser es dir gelingt, dich selbst mit allen Ecken und Kanten zu akzeptieren, desto wohler fühlst du dich. Kennst du deine Ressourcen? Dann kannst du auch deine Schwächen besser verstehen und akzeptieren. In deinem ganzen Leben verbringst du mit niemandem mehr Zeit als mit dir selbst. Sei nachsichtig und wohlwollend mir dir selbst. Mit anderen bist du es auch.',
+    questions: [
+      'Wie tröstest du dich nach einem Rückschlag?',
+      'In welchem Bereich bist du mit dir selbst zufrieden?',
+      'Was macht dich zufrieden in deinen Beziehungen?',
+      'Was macht dich zufrieden in deinem Beruf?',
+      'Was ist dir heute gelungen, worüber du dich freuen kannst?',
+      'Über welche Fehler von heute kannst du lachen?'
+    ],
+    suggestions: [
+      'Klopfe dir bei Belastungen innerlich aufmunternd auf die Schulter oder lächle dich im Spiegel an. Das löst positive Gefühle aus.',
+      'Konzentriere dich auf deinen vitalen Rhythmus (Ernährung, Bewegung, Atmung, Schlaf).',
+      'Schreibe deine Gedanken auf: Was ist momentan gut für mich? Was nicht? Was kann ich selbst anpassen?',
+      'Verzeih dir und deinem Gegenüber, wenn du häufiger gereizt reagierst.',
+      'Tröste dich und deine Nächsten, wenn nicht alles wie gewohnt rund läuft.',
+      'Setze dir Tagesziele, die du einhalten kannst.'
+    ]
+  },
   { slug: 'unterstuetzung-annehmen', title: 'Unterstützung annehmen', action: 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.', detail: 'Eine konkrete Bitte macht es anderen leichter, dich zu unterstützen. Überlege, was dir gerade helfen würde und wen du darum bitten könntest.' }
 ];
 
@@ -537,6 +558,11 @@ function render() {
             const tips = element('p', 'Viele Anregungen findest du in unseren ');
             tips.append(element('a', 'Gesprächstipps', { href: '#konzept/gespraeche' }), document.createTextNode('.'));
             sub.append(tips);
+          }
+          if (impulse.slug === 'selbstwert-erkennen') {
+            const resources = element('p', 'Finde mehr heraus über das Zusammenspiel von ');
+            resources.append(element('a', 'Ressourcen und Belastungen', { href: '#konzept/verstehen' }), document.createTextNode('.'));
+            sub.append(resources);
           }
           if (impulse.closing) sub.append(element('p', impulse.closing));
           const overview = element('p', 'Zu allen ');
