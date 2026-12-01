@@ -3,7 +3,18 @@ import { renderOffers } from './offers.js';
 import { getCheckResult } from './check-result.js';
 
 const campaignImpulses = [
-  { slug: 'gespraech-suchen', title: 'Gespräch suchen', action: 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.', detail: 'Ein Gespräch kann helfen, Gedanken zu sortieren. Erzähl, was dich gerade beschäftigt, und sag, ob du dir Zuhören oder einen Rat wünschst.' },
+  {
+    slug: 'gespraech-suchen',
+    title: 'Gespräch suchen',
+    action: 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.',
+    detail: 'Geteiltes Leid ist halbes Leid. Geteilte Freude ist doppelte Freude. Sich mitteilen zu können und dabei verstanden und ernst genommen zu werden, wirkt entlastend und stärkt uns. Gespräche über unser Befinden helfen, unsere Gefühle einzuordnen und damit umzugehen. Für ein gelingendes Gespräch solltest du dir genügend Zeit nehmen und versuchen, deinem Gegenüber die volle Aufmerksamkeit zu schenken.',
+    questions: [
+      'Wenn du dich freust oder es dir schlecht geht: Mit wem sprichst du darüber? Wer hört dir zu?',
+      'Wann hast du zuletzt jemanden aus deinem Freundeskreis oder deiner Familie gefragt, wie es ihr/ihm wirklich geht?',
+      'Welche Gedanken drehen sich bei dir schon lange im Kreis und binden deine Energie? Redest du mit jemandem darüber, oder frisst du es eher in dich hinein?',
+      'Hast du dir heute schon Zeit genommen, um mit jemandem ein ehrliches, tiefgründiges Gespräch zu führen?'
+    ]
+  },
   { slug: 'beziehungen-pflegen', title: 'Beziehungen pflegen', action: 'Schreib jemandem, von dem du länger nichts gehört hast.', detail: 'Kontakt lässt sich auch mit kleinen Gesten pflegen. Eine kurze Nachricht kann der Anfang für ein Wiedersehen oder ein Telefonat sein.' },
   { slug: 'lebensstil-beachten', title: 'Lebensstil beachten', action: 'Mach heute in einer Pause einen kurzen Spaziergang.', detail: 'Bewegung und Pausen können einen vollen Tag unterbrechen. Wähle etwas, das zu deinem Alltag passt und dir Freude macht.' },
   { slug: 'neues-entdecken', title: 'Neues entdecken', action: 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.', detail: 'Etwas Neues auszuprobieren kann Abwechslung bringen. Wähle etwas, das dich neugierig macht, und lass dir Zeit beim Ausprobieren.' },
@@ -438,7 +449,20 @@ function render() {
       const sub = element('section', undefined, { class: 'website-subpage' });
       const title = element('h2', impulse?.title ?? 'Impuls nicht gefunden', { tabindex: '-1' });
       sub.append(element('a', 'Zurück zu den Impulsen', { href: '#konzept/impulse', class: 'website-back' }), title);
-      if (impulse) sub.append(element('p', impulse.detail), element('h3', 'Das kannst du heute ausprobieren'), element('p', impulse.action));
+      if (impulse) {
+        sub.append(element('p', impulse.detail));
+        if (impulse.questions) {
+          const list = element('ul');
+          impulse.questions.forEach(question => list.append(element('li', question)));
+          const tips = element('p', 'Viele Anregungen findest du in unseren ');
+          tips.append(element('a', 'Gesprächstipps', { href: '#konzept/gespraeche' }), document.createTextNode('.'));
+          const overview = element('p', 'Zu allen ');
+          overview.append(element('a', '6 Impulsen für die psychische Gesundheit', { href: '#konzept/impulse' }), document.createTextNode('.'));
+          sub.append(element('p', 'Wie steht es um dich?'), list, tips, overview);
+        } else {
+          sub.append(element('h3', 'Das kannst du heute ausprobieren'), element('p', impulse.action));
+        }
+      }
       page.append(siteHeader, sub, shade);
       content.append(page);
       document.title = `${title.textContent} – Website-Prototyp`;
