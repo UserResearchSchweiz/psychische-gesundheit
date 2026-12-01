@@ -15,7 +15,30 @@ const campaignImpulses = [
       'Hast du dir heute schon Zeit genommen, um mit jemandem ein ehrliches, tiefgründiges Gespräch zu führen?'
     ]
   },
-  { slug: 'beziehungen-pflegen', title: 'Beziehungen pflegen', action: 'Schreib jemandem, von dem du länger nichts gehört hast.', detail: 'Kontakt lässt sich auch mit kleinen Gesten pflegen. Eine kurze Nachricht kann der Anfang für ein Wiedersehen oder ein Telefonat sein.' },
+  {
+    slug: 'beziehungen-pflegen',
+    title: 'Beziehungen pflegen',
+    action: 'Schreib jemandem, von dem du länger nichts gehört hast.',
+    detail: 'Gute, wertschätzende Beziehungen führen zu Sicherheit, Bestätigung, Hilfe und Orientierung. Nicht umsonst heisst es, dass man gemeinsam stark ist. Mit Freundinnen und Freunden kannst du streiten und dich versöhnen. Intimes wird vertraulich behandelt. Sie dürfen kritisieren und lassen dich dennoch sein, wie du bist. Da Beziehungen stets gegenseitig sind, muss man sie pflegen. Auch sich in einer Gruppe freiwillig für eine Aufgabe einzusetzen stärkt Beziehungen und erhöht nachweislich das Wohlbefinden.',
+    questions: [
+      'Mit wem willst du freie Zeit verbringen, mit wem nicht? Wer tut dir gut?',
+      'Lässt dir deine Lebensgestaltung Zeit für deine Freunde und Familie?',
+      'Wann hast du dich zuletzt bei deinem besten Freund oder deiner besten Freundin gemeldet?',
+      'Wann und wo hast du zuletzt jemand Nettes kennengelernt? Lässt sich das wiederholen?',
+      'In welcher Gruppe fühlst du dich wohl und wertgeschätzt?',
+      'Wie kannst du dich in deiner Gemeinschaft engagieren?'
+    ],
+    suggestions: [
+      'Führe gemeinsame Rituale ein, triff dich z. B. immer am ersten Montag im Monat mit deinen Freundinnen zum Kegeln, geh alle 14 Tage mit einem Freund oder einer Freundin ins Kino.',
+      'Greife zum Telefon und rufe jemanden an, den du länger nicht gesehen hast.',
+      'Bleibe im Kontakt mit deinen Freundinnen und Freunden, deiner Familie, über Gruppenchats, -videos oder SMS und frage, wie es ihnen geht.',
+      'Führe Tagebuch über nette Begegnungen.',
+      'Sprich es aus, wenn du über jemanden etwas Nettes denkst.',
+      'Finde neue Kontakte, z. B. indem du dich in einer Gemeinschaft einbringst oder ein neues Hobby ausprobierst.',
+      'Schau dich um, wer in der Familie oder Nachbarschaft sich über deine Hilfe freuen würde.',
+      'Melde dich als freiwillige Helferin/freiwilliger Helfer bei einem Ortsverein, dem Blutspendedienst, dem Fussballclub oder dem Schulfest. Die Gemeindeverwaltung / das Quartierzentrum kann dir Auskunft über die Vereine in deiner Umgebung geben. Angebote für Freiwilligenarbeit findest du auch bei benevol-jobs.ch.'
+    ]
+  },
   { slug: 'lebensstil-beachten', title: 'Lebensstil beachten', action: 'Mach heute in einer Pause einen kurzen Spaziergang.', detail: 'Bewegung und Pausen können einen vollen Tag unterbrechen. Wähle etwas, das zu deinem Alltag passt und dir Freude macht.' },
   { slug: 'neues-entdecken', title: 'Neues entdecken', action: 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.', detail: 'Etwas Neues auszuprobieren kann Abwechslung bringen. Wähle etwas, das dich neugierig macht, und lass dir Zeit beim Ausprobieren.' },
   { slug: 'selbstwert-erkennen', title: 'Selbstwert erkennen', action: 'Notiere heute Abend eine Sache, die dir gelungen ist.', detail: 'Im Alltag gehen kleine Erfolge leicht unter. Denk auch an Dinge, die dir selbstverständlich vorkommen, etwa eine erledigte Aufgabe oder eine freundliche Geste.' },
@@ -454,11 +477,20 @@ function render() {
         if (impulse.questions) {
           const list = element('ul');
           impulse.questions.forEach(question => list.append(element('li', question)));
-          const tips = element('p', 'Viele Anregungen findest du in unseren ');
-          tips.append(element('a', 'Gesprächstipps', { href: '#konzept/gespraeche' }), document.createTextNode('.'));
+          sub.append(element('p', 'Wie steht es um dich?'), list);
+          if (impulse.suggestions) {
+            const suggestions = element('ul');
+            impulse.suggestions.forEach(text => suggestions.append(element('li', text)));
+            sub.append(element('p', 'Einige Anregungen:'), suggestions);
+          }
+          if (impulse.slug === 'gespraech-suchen') {
+            const tips = element('p', 'Viele Anregungen findest du in unseren ');
+            tips.append(element('a', 'Gesprächstipps', { href: '#konzept/gespraeche' }), document.createTextNode('.'));
+            sub.append(tips);
+          }
           const overview = element('p', 'Zu allen ');
           overview.append(element('a', '6 Impulsen für die psychische Gesundheit', { href: '#konzept/impulse' }), document.createTextNode('.'));
-          sub.append(element('p', 'Wie steht es um dich?'), list, tips, overview);
+          sub.append(overview);
         } else {
           sub.append(element('h3', 'Das kannst du heute ausprobieren'), element('p', impulse.action));
         }
