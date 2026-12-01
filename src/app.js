@@ -39,7 +39,33 @@ const campaignImpulses = [
       'Melde dich als freiwillige Helferin/freiwilliger Helfer bei einem Ortsverein, dem Blutspendedienst, dem Fussballclub oder dem Schulfest. Die Gemeindeverwaltung / das Quartierzentrum kann dir Auskunft über die Vereine in deiner Umgebung geben. Angebote für Freiwilligenarbeit findest du auch bei benevol-jobs.ch.'
     ]
   },
-  { slug: 'lebensstil-beachten', title: 'Lebensstil beachten', action: 'Mach heute in einer Pause einen kurzen Spaziergang.', detail: 'Bewegung und Pausen können einen vollen Tag unterbrechen. Wähle etwas, das zu deinem Alltag passt und dir Freude macht.' },
+  {
+    slug: 'lebensstil-beachten',
+    title: 'Lebensstil beachten',
+    action: 'Mach heute in einer Pause einen kurzen Spaziergang.',
+    detail: 'Die Gesundheit von Psyche und Körper ist auch vom Lebensstil abhängig. Körperliche Bewegung und Aktivität machen Spass und sind ein notwendiger Gegenpol zur Überreizung durch Überinformation, Arbeitsstress und ein gesteigertes Lebenstempo. Auch Entspannung ist wichtig: Bewusstes Ein- und Ausatmen oder kurze Entspannungsphasen im Alltag wirken positiv auf Körper und Psyche. Zu einem gesunden Lebensstil gehören auch ausreichend Schlaf, eine ausgewogene Ernährung und ein massvoller Umgang mit Alkohol und anderen Suchtmitteln.',
+    questions: [
+      'Gibt es in deinem Alltag regelmässige Bewegungszeiten?',
+      'Wie bewegst du dich gerne? Schwimmen, Wandern, Laufen, Tanzen, Yoga, Gymnastik, Velofahren oder ...?',
+      'Hast du dich heute schon 30 Minuten am Stück bewegt?',
+      'Bei welchen Tätigkeiten kannst du am besten «abschalten»?',
+      'Gibt es in deinem Alltag Freiraum für bewusste Entspannungszeiten?',
+      'Welche Aktivitäten, z. B. Schreiben, Laufen oder Basteln, geben dir Kraft und Schwung'
+    ],
+    suggestions: [
+      'Steige eine Station früher aus dem Tram, benutze die Treppe statt des Lifts.',
+      'Geh spazieren oder führ den Hund der Nachbarn aus.',
+      'Verabrede dich zum Fussball- oder Boule-Spielen.',
+      'Tanze zu deiner Lieblingsmusik im Wohnzimmer, bis du ausser Atem bist.',
+      'Steh bei der Arbeit mindestens einmal pro Stunde auf. Telefoniere im Stehen.',
+      'Mach, was immer dir Spass macht, aber mach es regelmässig, am besten dreimal pro Woche während 30 Minuten.',
+      'Lausche am Morgen bewusst dem Gesang der Vögel.',
+      'Versetze dich in deiner Vorstellung an deinen Lieblingsort.',
+      'Nimm dir Zeit für Atem- und Entspannungsübungen, z. B. ganz früh am Morgen.',
+      'Probiere eine Entspannungstechnik aus – autogenes Training, Yoga, Meditation, Qi Gong – und bau sie in deinen Alltag ein.',
+      'Plane eine Bootstour am Wochenende, einen Trip in die Berge, einen Lese-Nachmittag im Liegestuhl oder auf dem Sofa.'
+    ]
+  },
   { slug: 'neues-entdecken', title: 'Neues entdecken', action: 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.', detail: 'Etwas Neues auszuprobieren kann Abwechslung bringen. Wähle etwas, das dich neugierig macht, und lass dir Zeit beim Ausprobieren.' },
   { slug: 'selbstwert-erkennen', title: 'Selbstwert erkennen', action: 'Notiere heute Abend eine Sache, die dir gelungen ist.', detail: 'Im Alltag gehen kleine Erfolge leicht unter. Denk auch an Dinge, die dir selbstverständlich vorkommen, etwa eine erledigte Aufgabe oder eine freundliche Geste.' },
   { slug: 'unterstuetzung-annehmen', title: 'Unterstützung annehmen', action: 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.', detail: 'Eine konkrete Bitte macht es anderen leichter, dich zu unterstützen. Überlege, was dir gerade helfen würde und wen du darum bitten könntest.' }
