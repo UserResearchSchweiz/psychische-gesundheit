@@ -2,6 +2,15 @@ import { steps } from './steps.js';
 import { renderOffers } from './offers.js';
 import { getCheckResult } from './check-result.js';
 
+const campaignImpulses = [
+  { slug: 'gespraech-suchen', title: 'Gespräch suchen', action: 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.', detail: 'Ein Gespräch kann helfen, Gedanken zu sortieren. Erzähl, was dich gerade beschäftigt, und sag, ob du dir Zuhören oder einen Rat wünschst.' },
+  { slug: 'beziehungen-pflegen', title: 'Beziehungen pflegen', action: 'Schreib jemandem, von dem du länger nichts gehört hast.', detail: 'Kontakt lässt sich auch mit kleinen Gesten pflegen. Eine kurze Nachricht kann der Anfang für ein Wiedersehen oder ein Telefonat sein.' },
+  { slug: 'lebensstil-beachten', title: 'Lebensstil beachten', action: 'Mach heute in einer Pause einen kurzen Spaziergang.', detail: 'Bewegung und Pausen können einen vollen Tag unterbrechen. Wähle etwas, das zu deinem Alltag passt und dir Freude macht.' },
+  { slug: 'neues-entdecken', title: 'Neues entdecken', action: 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.', detail: 'Etwas Neues auszuprobieren kann Abwechslung bringen. Wähle etwas, das dich neugierig macht, und lass dir Zeit beim Ausprobieren.' },
+  { slug: 'selbstwert-erkennen', title: 'Selbstwert erkennen', action: 'Notiere heute Abend eine Sache, die dir gelungen ist.', detail: 'Im Alltag gehen kleine Erfolge leicht unter. Denk auch an Dinge, die dir selbstverständlich vorkommen, etwa eine erledigte Aufgabe oder eine freundliche Geste.' },
+  { slug: 'unterstuetzung-annehmen', title: 'Unterstützung annehmen', action: 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.', detail: 'Eine konkrete Bitte macht es anderen leichter, dich zu unterstützen. Überlege, was dir gerade helfen würde und wen du darum bitten könntest.' }
+];
+
 // Flüchtiger Zustand: keine Cookies, kein Local Storage, keine Übermittlung.
 const answers = new Map();
 let activePromise = 0;
@@ -423,6 +432,19 @@ function render() {
     const subpage = id.split('/')[1] || step.defaultPage;
     const topics = steps.find(item => item.type === 'entry').variants[2].cards;
     const topic = topics.find(item => item.id === subpage);
+    const impulseSlug = subpage === 'impulse' ? cardId : undefined;
+    if (impulseSlug) {
+      const impulse = campaignImpulses.find(item => item.slug === impulseSlug);
+      const sub = element('section', undefined, { class: 'website-subpage' });
+      const title = element('h2', impulse?.title ?? 'Impuls nicht gefunden', { tabindex: '-1' });
+      sub.append(element('a', 'Zurück zu den Impulsen', { href: '#konzept/impulse', class: 'website-back' }), title);
+      if (impulse) sub.append(element('p', impulse.detail), element('h3', 'Das kannst du heute ausprobieren'), element('p', impulse.action));
+      page.append(siteHeader, sub, shade);
+      content.append(page);
+      document.title = `${title.textContent} – Website-Prototyp`;
+      title.focus();
+      return;
+    }
     if (subpage && subpage !== 'impulse') {
       if (subpage === 'ki-coach') page.classList.add('website-coach-page');
       const colorIndex = subpage === 'angebote' ? 3 : Math.max(0, topics.indexOf(topic)) % 6;
@@ -470,7 +492,7 @@ function render() {
         const list = element('ul');
         if (subpage === 'gesund') {
           const impulses = element('section', undefined, { 'aria-labelledby': 'website-impulses-title' });
-          impulses.append(element('h3', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-impulses-title' }));
+          impulses.append(element('h3', 'Entdecke 6 Impulse', { id: 'website-impulses-title' }));
           sub.append(impulses);
         }
         points.filter(item => subpage !== 'gesund' || item !== 'Stärkende Gewohnheiten entdecken')
@@ -515,30 +537,15 @@ function render() {
     offersText.append(element('h2', 'Adressen und Angebote', { id: 'website-offers-title' }), element('p', 'Du möchtest mit jemandem sprechen oder suchst Unterstützung? Entdecke passende Anlaufstellen und Angebote – für dich oder für jemanden in deinem Umfeld.'), element('a', 'Unterstützung finden →', { href: '#konzept/angebote', class: 'website-cta' }));
     offers.append(offersText);
     const impulses = element('section', undefined, { class: 'website-impulses', 'aria-labelledby': 'website-home-impulses-title' });
-    const impulseTitle = element('h2', 'Entdecke 6 Impulse für deine psychische Gesundheit', { id: 'website-home-impulses-title', tabindex: '-1' });
+    const impulseTitle = element('h2', 'Entdecke 6 Impulse', { id: 'website-home-impulses-title', tabindex: '-1' });
     impulses.append(impulseTitle);
     const impulseGrid = element('div', undefined, { class: 'website-impulse-grid' });
-    [
-      ['Gespräch suchen', 'Frag heute eine vertraute Person, ob sie Zeit für ein Gespräch hat.', 'gespraech-suchen'],
-      ['Beziehungen pflegen', 'Schreib jemandem, von dem du länger nichts gehört hast.', 'beziehungen-pflegen'],
-      ['Lebensstil beachten', 'Mach heute in einer Pause einen kurzen Spaziergang.', 'lebensstil-beachten'],
-      ['Neues entdecken', 'Nimm dir zehn Minuten, um etwas Neues auszuprobieren, etwa eine kleine Zeichnung.', 'neues-entdecken'],
-      ['Selbstwert erkennen', 'Notiere heute Abend eine Sache, die dir gelungen ist.', 'selbstwert-erkennen'],
-      ['Unterstützung annehmen', 'Bitte jemanden um Hilfe bei einer konkreten Aufgabe, die dich gerade belastet.', 'unterstuetzung-annehmen']
-    ].forEach(([title, action, slug]) => {
-      const impulse = element('article', undefined, { class: 'website-impulse' });
-      const link = element('a', 'Mehr erfahren', {
-        class: 'website-impulse-link',
-        'aria-label': `Mehr erfahren: ${title}`,
-        target: '_blank',
-        rel: 'noopener noreferrer'
-      });
-      link.href = `https://www.wie-gehts-dir.ch/impulse-fuer-die-psyche/${slug}`;
+    campaignImpulses.forEach(({ title, action, slug }) => {
+      const impulse = element('a', undefined, { class: 'website-impulse', href: `#konzept/impulse/${slug}` });
       impulse.append(
         element('span', undefined, { class: 'website-impulse-icon', 'aria-hidden': 'true' }),
         element('h3', title),
-        element('p', action),
-        link
+        element('p', action)
       );
       impulseGrid.append(impulse);
     });
